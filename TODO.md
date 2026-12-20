@@ -71,6 +71,9 @@ CSR 構築と `path_to` の配列変換は差分テストで検査する。
 - ネイティブ整数変換・UInt16・codec の実行時の値保存を直接証明する。
   現行コンパイラの unsupported primitive operator / type を
   `just conversion-capabilities` で再現する。対応が追加されたら生成された意味を確認する。
+- `just loop-capabilities` で、ループの停止性の尺度（`&&`・非線形・`<=` の条件、ループの尺度の構文、
+  `proof_decrease` の式）と、整数の型ごとの穴（`Int64` のループ、`UInt64` の割り算、
+  `break` の値）を記録している。コンパイラで直ったら期待値と docs を更新する。
 - 純粋な callback と実行時 map/fold、可変状態を使う探索、CSR 構築・`path_to`・
   トポロジー返却配列・ArrayView 補助APIの変換を証明する。
   最短経路とトポロジーの検査器全体の健全性は証明済み。

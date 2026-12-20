@@ -1,0 +1,10 @@
+///|
+pub fn probe(x0 : Int) -> Int where {
+  proof_ensure: result => result == result,
+} {
+  for i = 0, x = x0; i < 1000 && x > 1; {
+    continue i + 1, x / 2
+  } nobreak {
+    i
+  }
+}

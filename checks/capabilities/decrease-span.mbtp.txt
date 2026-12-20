@@ -1,0 +1,4 @@
+///|
+fn span(lo : Int, hi : Int) -> Int {
+  hi - lo
+}

@@ -1,0 +1,16 @@
+///|
+pub fn probe(cells : FixedArray[Int], m : Int) -> Unit where {
+  proof_require: cells.length() == m,
+} {
+  for k = 0; k < 2; {
+    for j = 0; j < m; {
+      cells[j] = k
+      continue j + 1
+    } where {
+      proof_invariant: 0 <= j && j <= m,
+    }
+    continue k + 1
+  } where {
+    proof_invariant: 0 <= k && k <= 2,
+  }
+}

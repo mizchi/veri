@@ -1,0 +1,16 @@
+///|
+pub fn probe(n : Int, stop : Int) -> Int where {
+  proof_require: 0 <= n,
+  proof_ensure: result => 0 <= result && result <= n,
+} {
+  for i = 0; i < n; {
+    if i == stop {
+      continue n
+    }
+    continue i + 1
+  } nobreak {
+    i
+  } where {
+    proof_invariant: 0 <= i && i <= n,
+  }
+}

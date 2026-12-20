@@ -1,0 +1,10 @@
+///|
+pub fn probe(n : Int64) -> Int64 where {
+  proof_ensure: result => result == result,
+} {
+  for i = 1L; i < n; {
+    continue i + 1L
+  } nobreak {
+    i
+  }
+}

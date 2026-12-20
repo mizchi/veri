@@ -58,6 +58,7 @@ just prove-foundations-machine # 順序・算術・実数・IEEE 誤差の契約
 just core-capabilities # core の関数を契約内から直接呼べるかを調査
 just conversion-capabilities # ネイティブ変換と UInt16 の証明変換対応を検査
 just array-capabilities # 更新前の状態・snapshot の対応状況と共有参照の拒否を確認
+just loop-capabilities # ループの停止性の尺度と、整数の型ごとの穴を記録
 just smt          # FP・bitvector・array・string の UNSAT 証明と SAT の反例
 just smtlib       # smtlib の評価器・出力・復号を乱数生成した項で Z3 と比較
 just smtlib-seed 1000 7 # ラウンド数とシードを変更
@@ -90,6 +91,28 @@ just package-check # 公開用 ZIP から日英 README の最小例を実行・�
 設定はローカルファイルを参照するため、生成元のチェックアウトも保持する。
 公開用 ZIP からは開発用 workspace・examples・benchmarks・tools を除外し、
 `just package-check` で内容と利用者向けの最小例を検査する。
+
+## ループと整数の型の probe
+
+`just loop-capabilities` は `checks/capabilities/` の小さな例を既定の prelude で証明し、
+`_build/loop-capabilities.json` に記録する。各 probe は今の挙動を期待値とし、どちら向きに
+変わっても失敗する。そのため、コンパイラ側で直ったことや後退したことに気づける。「証明できない」とする probe は、
+ソルバーの異常がなく、期待したゴールと種類（ループなら `VC for probe`、事後条件なら `postcondition`）で
+失敗することを確かめる。`ci-check` で実行する。
+
+| probe | 今の挙動 |
+| --- | --- |
+| `loop-measure-linear` | `i < n` のような条件では尺度が推論される。 |
+| `loop-measure-conjunction`、`loop-measure-nonlinear`、`loop-measure-le` | `&&` を含む条件、`i * i < m`、`j <= n` では作られず、事後条件が自明でもループの VC が証明できない。 |
+| `loop-measure-break` | 線形の条件なら、`break` があるだけでは尺度は妨げられない。 |
+| `loop-measure-continue-exit` | 回避策: 条件は `i < n` のままにし、早く抜けるときは `continue n` と書く。 |
+| `loop-measure-clause` | ループの `where` には尺度を書けない。`proof_decrease` は `moon check` で拒否される。 |
+| `decrease-sub`、`decrease-span` | 関数の `proof_decrease: hi - lo` は拒否される（`sub` は論理関数でない）。`.mbtp` の関数 `span(lo, hi)` なら通る。 |
+| `type-int-counter`、`type-int64-counter` | 同じ数え上げのループに、`Int` なら尺度が作られ、`Int64` では作られない。 |
+| `type-int64-div`、`type-uint64-div` | `x / 2 <= x` は `Int64`（`x >= 0`）なら証明でき、`UInt64` ではできない。 |
+| `type-array-write-lt`、`type-array-write-le` | 配列に書き込むループは、`j < n + 1` なら証明でき、`j <= n` ではできない。原因は書き込みではなく `<=` の条件（`loop-measure-le`）。 |
+| `type-nested-array-write` | 外側のループの中で配列に書き込む内側のループがあっても、配列の長さは保たれる。 |
+| `type-break-value` | `break i` で抜けると、不変条件から分かっていた `i` の情報がループの結果では失われる。 |
 
 ## QuickCheck による性質テスト
 
