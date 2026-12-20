@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/veri/arrays/sequence"
+
+import {
+  "mizchi/veri/arrays",
+  "mizchi/veri/integer",
+  "mizchi/veri/seq",
+}
+
+// Values
+pub fn[T] exchange_of_map(@arrays.SmtArray[@integer.Integer, T], @arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] exchange_permutation(@arrays.SmtArray[@integer.Integer, T], @arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] exchange_permutation_sub(@arrays.SmtArray[@integer.Integer, T], @arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer, @integer.Integer, @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] exchange_unique(@seq.Seq[T], @seq.Seq[T], @seq.Seq[T], @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] exchanged_within(@arrays.SmtArray[@integer.Integer, T], @arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer, @integer.Integer, @integer.Integer, @integer.Integer) -> Bool
+
+pub fn index_valid(@integer.Integer, @integer.Integer) -> Bool
+
+pub fn[T] of_map(@integer.Integer, @arrays.SmtArray[@integer.Integer, T]) -> @seq.Seq[T]
+
+pub fn[T] of_map_equal(@arrays.SmtArray[@integer.Integer, T], @arrays.SmtArray[@integer.Integer, T], @integer.Integer) -> Unit
+
+pub fn[T] of_map_get(@arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] of_map_length(@arrays.SmtArray[@integer.Integer, T], @integer.Integer) -> Unit
+
+pub fn[T] permutation_sub_trans(@seq.Seq[T], @seq.Seq[T], @seq.Seq[T], @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] permutation_sub_whole(@seq.Seq[T], @seq.Seq[T], @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] permutation_trans(@seq.Seq[T], @seq.Seq[T], @seq.Seq[T]) -> Unit
+
+pub fn range_valid(@integer.Integer, @integer.Integer, @integer.Integer) -> Bool
+
+pub fn[T] swap_of_map(@arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer, @integer.Integer) -> Unit
+
+pub fn[T] swap_permutation(@arrays.SmtArray[@integer.Integer, T], @integer.Integer, @integer.Integer, @integer.Integer) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

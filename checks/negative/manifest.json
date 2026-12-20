@@ -185,6 +185,26 @@
     "claim": "overlapping copy may read source cells after earlier writes"
   },
   {
+    "package": "arrays/sequence",
+    "fixture": "sequence-exchange-is-identity.mbtp.txt",
+    "claim": "an exchange leaves the sequence unchanged"
+  },
+  {
+    "package": "arrays/sequence",
+    "fixture": "sequence-same-length-permutes.mbtp.txt",
+    "claim": "any two sequences of the same length are permutations"
+  },
+  {
+    "package": "arrays/sequence",
+    "fixture": "sequence-segment-ignores-frame.mbtp.txt",
+    "claim": "an exchange inside a segment permutes it without a frame condition"
+  },
+  {
+    "package": "runtime/array",
+    "fixture": "array-exchange-keeps-cells.mbtp.txt",
+    "claim": "exchanging two cells keeps the array's sequence"
+  },
+  {
     "package": "runtime/int32",
     "fixture": "checked32-overflow-succeeds.mbt.txt",
     "claim": "checked Int addition succeeds beyond Int max",

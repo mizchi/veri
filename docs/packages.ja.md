@@ -29,6 +29,7 @@
 | `runtime/uint32` / `runtime/uint64` | 循環加減算の実装 | 両整数モデルで add/sub/less の BV との一致を直接証明し、Z3 参照値とも照合 |
 | `runtime/array` | FixedArray の読み書き・swap・fill・範囲コピー | 境界の安全性と操作契約。更新前後の完全な対応は QuickCheck で検査 |
 | `arrays/range` | 数学的な範囲と更新前後のモデル | 範囲外の保存・swap・fill・コピーの補題 |
+| `arrays/sequence` | map や FixedArray のセルを `Seq` として読む（`of_map`、`runtime/array.as_seq`） | map の exchange・swap と `Seq` の exchange・swap の対応、並べ替え・区間の並べ替え、その連結 |
 | `runtime/text` | 検証済み入力を持つ SMT 互換文字列 | コードポイント単位の長さ・char_at・substring を Z3 と照合 |
 | `examples/bridges` | 実行時ブリッジの利用例 | 別モジュールから契約を組み合わせた証明 |
 | `runtime/float32` / `runtime/float64` | 実行時 FP API と参照値比較 | 算術・sqrt・neg/abs・比較・分類・非 NaN のビット往復を照合 |

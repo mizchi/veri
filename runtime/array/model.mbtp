@@ -32,3 +32,18 @@ predicate[T] filled_prefix(array : FixedArray[T], start : Int, count : Int, valu
 predicate[T] copied_prefix(source : FixedArray[T], source_start : Int, target : FixedArray[T], target_start : Int, count : Int) {
   ∀ j : Int, (0 <= j && j < count) → same(target[target_start + j], source[source_start + j])
 }
+
+///|
+/// The cells of a FixedArray at the current program state, as a sequence.
+/// Once contracts can name the pre-state, an in-place permutation reads
+/// @seq.permutation(as_seq(old(array)), as_seq(array)).
+pub fn[T] as_seq(array : FixedArray[T]) -> @seq.Seq[T] {
+  @sequence.of_map(@integer.from_int(array.length()), model(array))
+}
+
+///|
+/// Both arrays have the same length and differ by one exchange of in-bounds cells.
+pub predicate[T] exchanged(before : FixedArray[T], after : FixedArray[T], left : Int, right : Int) {
+  before.length() == after.length() &&
+  @range.exchange(model(before), model(after), @integer.zero(), @integer.from_int(before.length()), @integer.from_int(left), @integer.from_int(right))
+}

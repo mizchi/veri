@@ -1,0 +1,25 @@
+///|
+/// The cells [0, length) of a total map, read as a sequence. Use with
+/// 0 <= length; cells at or beyond length are not part of the sequence.
+#proof_import("seq.Seq")
+pub fn[T] of_map(length : @integer.Integer, cells : @arrays.SmtArray[@integer.Integer, T]) -> @seq.Seq[T] = "create"
+
+///|
+pub predicate index_valid(length : @integer.Integer, index : @integer.Integer) {
+  @integer.le(@integer.zero(), index) && @integer.lt(index, length)
+}
+
+///|
+/// [start, stop) lies inside [0, length), possibly empty.
+pub predicate range_valid(length : @integer.Integer, start : @integer.Integer, stop : @integer.Integer) {
+  @integer.le(@integer.zero(), start) && @integer.le(start, stop) && @integer.le(stop, length)
+}
+
+///|
+/// One exchange inside [start, stop) of the first length cells, every cell
+/// outside [start, stop) unchanged.
+pub predicate[T] exchanged_within(before : @arrays.SmtArray[@integer.Integer, T], after : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, start : @integer.Integer, stop : @integer.Integer, left : @integer.Integer, right : @integer.Integer) {
+  range_valid(length, start, stop) &&
+  @range.exchange(before, after, start, stop, left, right) &&
+  @range.unchanged_outside(before, after, length, start, @integer.sub(stop, start))
+}

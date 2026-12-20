@@ -39,7 +39,7 @@ for (const guide of ["packages", "toolkit", "collections", "numerics", "verifica
   }
 }
 for (const required of ["LICENSE", "README.md", "README.ja.md", "moon.mod",
-  "runtime/array/range.mbt", "runtime/queue/iter.mbt", "strings/strings.mbtp",
+  "runtime/array/range.mbt", "runtime/array/sequence.mbtp", "arrays/sequence/sequence.mbtp", "runtime/queue/iter.mbt", "strings/strings.mbtp",
   "bitvector/bv32.mbtp", "bitvector/bv8.mbtp", "bitvector/bv16.mbtp",
   "runtime/int32/checked.mbt", "runtime/int64/checked.mbt", "runtime/conversion/conversion.mbt",
   "runtime/bytes/codec.mbt", "encoding/encoding.mbtp", "algebra/algebra.mbtp",

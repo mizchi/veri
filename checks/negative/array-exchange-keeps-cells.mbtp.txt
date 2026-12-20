@@ -1,0 +1,5 @@
+///|
+lemma negative_control(before : FixedArray[Int], after : FixedArray[Int]) where {
+  proof_require: exchanged(before, after, 0, 1),
+  proof_ensure: @seq.eq(as_seq(before), as_seq(after)),
+} {}

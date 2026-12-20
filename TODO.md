@@ -86,6 +86,9 @@ CSR 構築と `path_to` の配列変換は差分テストで検査する。
   受理で「昇順・元の要素との一致・各添字がちょうど 1 回」を保証する。生成側（core の安定ソート）は差分テスト。
   `examples/toolkit.certified_lower_bound` で、受理した証明書を検証済みの `lower_bound` に接続。
   インプレースのソートは `old(...)` が無いため対象外。
+- [x] `arrays/sequence`: map と FixedArray のセルを `Seq` として読む `of_map` / `runtime/array.as_seq`。
+  map の交換・swap と `Seq` の交換・swap・並べ替え・区間の並べ替えをつなぐ補題を証明。
+  `old(...)` が入ったときに、swap によるインプレースのソートの並べ替えを示すための受け皿。
 - [x] トポロジカルソートと単純閉路を FixedArray の証明書で返却。
   検査器本体から並べ替え・全辺の向き・非循環性、単純閉路・実在する閉路を両整数モデルで証明。
   `check_topology` で両判定を検査。DFS 本体は全到達性モデルで差分テスト。
