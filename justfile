@@ -148,6 +148,10 @@ core-capabilities:
 array-capabilities: setup-solvers
     node tools/check-array-capabilities.mjs
 
+# Record loop-measure inference and integer-type gaps; fail when either changes.
+loop-capabilities: setup-solvers
+    node tools/check-loop-capabilities.mjs
+
 # Fail unless deliberately false statements remain unproved; optionally select packages.
 [positional-arguments]
 negative *packages: setup-solvers
@@ -255,14 +259,14 @@ vectors-check:
     node tools/generate-floats.mjs --check
     node tools/generate-runtime.mjs --check
 
-verify: setup-solvers doctor check test-tools fp-capabilities conversion-capabilities core-capabilities array-capabilities graph-capabilities prove prove-machine prove-collections-machine prove-foundations-machine prove-temporal-machine prove-task-group-machine negative smt smtlib temporal temporal-bridge task-group test-task-group test-model-check vectors-check test-backends test-release package-check
+verify: setup-solvers doctor check test-tools fp-capabilities conversion-capabilities core-capabilities array-capabilities loop-capabilities graph-capabilities prove prove-machine prove-collections-machine prove-foundations-machine prove-temporal-machine prove-task-group-machine negative smt smtlib temporal temporal-bridge task-group test-task-group test-model-check vectors-check test-backends test-release package-check
 
 # Expected outcomes for CI, including deliberately failing models.
 model-suite:
     moonx veri.mbtx test checks/model_check/suite.json
 
 # CI entrypoints also run locally with the same toolchain.
-ci-check: check vectors-check fp-capabilities conversion-capabilities core-capabilities array-capabilities graph-capabilities
+ci-check: check vectors-check fp-capabilities conversion-capabilities core-capabilities array-capabilities loop-capabilities graph-capabilities
     moon info
     git diff --exit-code -- '*.mbti'
 

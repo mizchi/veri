@@ -1,0 +1,12 @@
+///|
+pub fn probe(lo : Int, hi : Int) -> Int where {
+  proof_require: lo <= hi,
+  proof_decrease: hi - lo,
+  proof_ensure: result => result == hi - lo,
+} {
+  if lo == hi {
+    0
+  } else {
+    probe(lo + 1, hi) + 1
+  }
+}

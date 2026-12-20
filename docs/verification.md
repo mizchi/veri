@@ -63,6 +63,7 @@ just prove-foundations-machine # Prove order, arithmetic, real and IEEE error co
 just core-capabilities # Probe direct calls to core from contracted functions
 just conversion-capabilities # Probe native numeric casts and UInt16 support
 just array-capabilities # Report old-state/snapshot support and mutable-alias rejection
+just loop-capabilities # Record loop termination measures and integer-type gaps
 just smt           # UNSAT proofs and SAT witnesses for FP, bitvectors, arrays, and strings
 just smtlib        # Compare the smtlib interpreter, printer and decoder with Z3 on random terms
 just smtlib-seed 1000 7 # More rounds with another seed
@@ -95,6 +96,27 @@ then run `moon prove --why3-config /path/to/veri/_build/why3/why3.conf` in that
 project. The config refers to local files, so keep that checkout available.
 The package ZIP excludes the development workspace, examples, benchmarks, and
 tools; `just package-check` verifies its contents and the consumer quickstart.
+
+## Loop and integer-type probes
+
+`just loop-capabilities` proves small fixtures in `checks/capabilities/` under
+the default prelude and records `_build/loop-capabilities.json`. Each probe
+expects the current behaviour, and the check fails when one changes in either
+direction, so a compiler fix or regression is noticed. It runs in `ci-check`.
+
+| Probe | Current behaviour |
+| --- | --- |
+| `loop-measure-linear` | A guard such as `i < n` gets an inferred measure. |
+| `loop-measure-conjunction`, `loop-measure-nonlinear` | Guards with `&&` or `i * i < m` get none; the loop's VC stays unproved. |
+| `loop-measure-break` | `break` alone does not block the measure of a linear guard. |
+| `loop-measure-continue-exit` | Workaround: keep `i < n` and leave early with `continue n`. |
+| `loop-measure-clause` | A loop `where` accepts no measure: `proof_decrease` there is rejected by `moon check`. |
+| `decrease-sub`, `decrease-span` | A function's `proof_decrease: hi - lo` is rejected (`sub` is not a logic function); a `.mbtp` function `span(lo, hi)` works. |
+| `type-int-counter`, `type-int64-counter` | The same counting loop proves over `Int` and stays unproved over `Int64`. |
+| `type-int64-div`, `type-uint64-div` | `x / 2 <= x` proves for `Int64` (`x >= 0`) and stays unproved for `UInt64`. |
+| `type-array-write-lt`, `type-array-write-le` | An array-writing loop proves with `j < n + 1` and stays unproved with `j <= n`. |
+| `type-nested-array-write` | An inner array-writing loop inside an outer loop keeps the array length. |
+| `type-break-value` | After `break i`, the loop's result loses what the invariant knew about `i`. |
 
 ## QuickCheck properties
 

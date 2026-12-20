@@ -1,0 +1,15 @@
+///|
+pub fn probe(cells : FixedArray[Int], key : Int) -> Int where {
+  proof_ensure: result => result == -1 || (0 <= result && result < cells.length()),
+} {
+  for i = 0; i < cells.length(); {
+    if cells[i] == key {
+      break i
+    }
+    continue i + 1
+  } nobreak {
+    -1
+  } where {
+    proof_invariant: 0 <= i && i <= cells.length(),
+  }
+}

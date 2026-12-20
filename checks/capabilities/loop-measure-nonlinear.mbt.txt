@@ -1,0 +1,12 @@
+///|
+pub fn probe(m : Int) -> Int where {
+  proof_ensure: result => 2 <= result,
+} {
+  for i = 2; i * i < m; {
+    continue i + 1
+  } nobreak {
+    i
+  } where {
+    proof_invariant: 2 <= i,
+  }
+}

@@ -1,0 +1,6 @@
+///|
+pub fn probe(x : UInt64) -> UInt64 where {
+  proof_ensure: result => result <= x,
+} {
+  x / 2UL
+}
