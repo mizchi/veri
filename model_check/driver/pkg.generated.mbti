@@ -20,7 +20,7 @@ pub fn ProtocolError::to_repr(Self) -> @debug.Repr
 // Types and methods
 #derive(@json.FromJson)
 type Request[C]
-pub fn[C : @json.FromJson] Request::from_json(@json.Json, @json.JsonPath) -> Self[C] raise @json.JsonDecodeError
+pub fn[C : @json.FromJson] Request::from_json(@json.Json, @json.DecodeContext) -> Self[C] raise @json.JsonDecodeError
 
 // Type aliases
 

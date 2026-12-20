@@ -9,12 +9,29 @@ source .github/toolchain.env
 veri_download_dir=$(mktemp -d)
 trap 'rm -rf "$veri_download_dir"' EXIT
 veri_moon_dir="$HOME/.moon"
-veri_moon_version=${VERI_MOON_VERSION//+/%2B}
+veri_moon_version=$VERI_MOON_VERSION
+if [[ "$veri_moon_version" == latest ]]; then
+  # Resolve `latest` once so the compiler and core come from the same release.
+  veri_moon_version=$(curl --fail --location --retry 3 --connect-timeout 20 --max-time 60 \
+    https://cli.moonbitlang.com/version.json |
+    node -e 'const items = JSON.parse(require("fs").readFileSync(0, "utf8")).items;
+      const moonc = items.find(item => item.name === "moonc").version;
+      const match = /^v(\S+)/.exec(moonc);
+      if (!match) throw new Error("Unrecognized moonc version: " + moonc);
+      console.log(match[1]);')
+  echo "Resolved MoonBit latest to $veri_moon_version"
+fi
+veri_moon_version=${veri_moon_version//+/%2B}
 
 fetch_verified() {
   local url=$1 digest=$2 destination=$3
   curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
     "$url" --output "$destination"
+  # The unpinned MoonBit release has no fixed digest; record the one received.
+  if [[ -z "$digest" ]]; then
+    sha256sum "$destination"
+    return
+  fi
   printf '%s  %s\n' "$digest" "$destination" | sha256sum --check --status
 }
 

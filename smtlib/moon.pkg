@@ -2,6 +2,7 @@ import {
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
   "moonbitlang/core/immut/hashmap" @immut_map,
+  "moonbitlang/core/string",
   "mizchi/veri/runtime/text",
 }
 

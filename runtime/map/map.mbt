@@ -14,7 +14,7 @@ pub fn[K : Hash + Eq, V : Eq] matches_entries(
   }
   let seen : Set[K] = Set([])
   for (key, expected) in entries {
-    if !seen.add_and_check(key) || value.get(key) != Some(expected) {
+    if !seen.insert_and_check(key) || value.get(key) != Some(expected) {
       return false
     }
   }

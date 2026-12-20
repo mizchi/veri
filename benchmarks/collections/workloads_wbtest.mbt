@@ -175,9 +175,9 @@ fn veri_search(values : Array[Int32], queries : Array[Int32]) -> Output {
 
 ///|
 fn core_search(values : Array[Int32], queries : Array[Int32]) -> Output {
-  let mut state : @core_set.SortedSet[Int32] = @core_set.new()
+  let mut state : @core_set.SortedSet[Int32] = @core_set.SortedSet::empty()
   for value in values {
-    state = state.add(value)
+    state = state.insert(value)
   }
   let mut found = 0
   for value in queries {

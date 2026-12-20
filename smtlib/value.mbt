@@ -164,7 +164,7 @@ pub fn ArrayValue::constant(index : Sort, default : Value) -> ArrayValue {
     index,
     element: default.sort(),
     default,
-    entries: @immut_map.HashMap::new(),
+    entries: @immut_map.HashMap::empty(),
   }
 }
 
@@ -191,7 +191,7 @@ pub fn ArrayValue::store(
       return self
     }
   } else {
-    self.entries.add(key, value)
+    self.entries.insert(key, value)
   }
   { ..self, entries, }
 }

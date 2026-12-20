@@ -1,9 +1,10 @@
-///|
+---
 import {
   "moonbitlang/async@0.22.9",
   "moonbitlang/async@0.22.9/shell",
   "moonbitlang/core/env",
 }
+---
 
 ///|
 /// Local checkout launcher. The checker and its subprocess client are MoonBit.

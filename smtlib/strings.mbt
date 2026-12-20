@@ -72,7 +72,7 @@ fn str_replace(text : String, from : String, to : String) -> String {
   match find_from(text, from, 0) {
     None => text
     Some(offset) => {
-      let out = StringBuilder(size_hint=text.length() + to.length())
+      let out = StringBuilder(capacity=text.length() + to.length())
       out.write_substring(text, 0, offset)
       out.write_string(to)
       let rest = offset + from.length()
@@ -94,7 +94,9 @@ fn str_to_int(text : String) -> @bigint.BigInt {
       return -1N
     }
   }
-  @bigint.BigInt::from_string(text)
+  @string.parse_bigint(text) catch {
+    _ => -1N
+  }
 }
 
 ///|

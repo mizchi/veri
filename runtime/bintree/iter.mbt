@@ -31,7 +31,7 @@ pub fn[T] Tree::to_array(self : Tree[T]) -> Array[T] {
 pub fn[T] Tree::iter(self : Tree[T]) -> Iter[T] {
   let pending : Array[Tree[T]] = []
   let mut current = self
-  Iter::new(fn() {
+  Iter(fn() {
     while current is Node(left, _, _) {
       pending.push(current)
       current = left

@@ -4,7 +4,7 @@
 pub fn IntSet::iter(self : IntSet) -> Iter[Int32] {
   let pending : Array[Node] = []
   let mut current = self.root
-  Iter::new(fn() {
+  Iter(fn() {
     while current is Branch(_, left, _, _) {
       pending.push(current)
       current = left

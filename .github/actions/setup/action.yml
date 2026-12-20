@@ -1,5 +1,5 @@
 name: Set up veri toolchain
-description: Install the pinned MoonBit, Z3, CVC5, Node.js and just toolchain.
+description: Install the latest MoonBit and the pinned Z3, CVC5, Node.js and just toolchain.
 runs:
   using: composite
   steps:
@@ -10,6 +10,11 @@ runs:
     - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
       with:
         just-version: '1.58.0'
+    - name: Pick the toolchain cache day
+      id: day
+      shell: bash
+      # MoonBit is unpinned, so cached toolchains and dependencies expire daily.
+      run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
     - name: Restore toolchain
       id: toolchain
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -21,7 +26,7 @@ runs:
           ~/.moon/share
           _build/ci-tools
           _build/solvers
-        key: toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/toolchain.env', '.github/scripts/setup-toolchain.sh', 'tools/cvc5.mjs') }}
+        key: toolchain-${{ runner.os }}-${{ runner.arch }}-${{ steps.day.outputs.day }}-${{ hashFiles('.github/toolchain.env', '.github/scripts/setup-toolchain.sh', 'tools/cvc5.mjs') }}
     - name: Install toolchain
       if: steps.toolchain.outputs.cache-hit != 'true'
       shell: bash
@@ -40,7 +45,7 @@ runs:
           ~/.moon/cache/deps
           .mooncakes
           examples/.mooncakes
-        key: deps-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/toolchain.env', '**/moon.mod', '**/moon.mod.json') }}
+        key: deps-${{ runner.os }}-${{ runner.arch }}-${{ steps.day.outputs.day }}-${{ hashFiles('.github/toolchain.env', '**/moon.mod', '**/moon.mod.json') }}
     - name: Record toolchain and resolve dependencies
       shell: bash
       run: |

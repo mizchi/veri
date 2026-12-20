@@ -19,8 +19,9 @@ every job to succeed.
 | Separate consumer of the package archive | `just package-check` |
 | Pinned Nix Apalache cross-checks against Z3 | `just apalache apalache-lease-clock` |
 
-MoonBit `0.10.20+65efd5b93`, Z3 `4.16.0`, and CVC5 `1.3.4` are pinned and
-downloaded archives are checked against SHA-256 digests. Node.js is `24.21.0`,
+MoonBit follows the latest release: `just doctor` records the resolved version
+in each log, and the toolchain install step records the archive digests. Z3 `4.16.0` and CVC5 `1.3.4` are pinned
+and their archives are checked against SHA-256 digests. Node.js is `24.21.0`,
 just is `1.58.0`, and Apalache is `0.62.2` through `flake.lock`. Actions use commit
 SHA pins with Dependabot update proposals. Only tools and dependencies are cached;
 verification runs every time. Logs and generated reports remain available as
@@ -34,10 +35,11 @@ minutes to finish its package proofs and exhaust the solver strategy. A process
 timeout still fails the check; rejection requires a report for the false goal.
 Apalache uses `JVM_ARGS=-Xss16m` for typechecking large generated transition relations.
 
-[.github/toolchain.env](../.github/toolchain.env) contains the MoonBit pin.
-Upstream versioned archives expire after 60 days, so refresh this pin before
-January 4, 2027. Update the compiler and core together, verify their SHA-256
-digests, and rerun every job.
+[.github/toolchain.env](../.github/toolchain.env) selects the MoonBit release
+(`latest` by default, resolved once so the compiler and core match). Cached toolchains and dependencies expire daily, so a new
+release reaches CI within a day. To reproduce an older run, set
+`VERI_MOON_VERSION` to that version and, optionally, its SHA-256 digests. Upstream
+keeps versioned archives for 60 days.
 
 ## Verify the repository
 
@@ -81,7 +83,7 @@ just fmt           # Format sources and generate public interfaces
 just package-check # Execute and prove both README quickstarts from the package ZIP
 ```
 
-The locally verified environment uses moon 0.1.20261104, moonc v0.10.20+65efd5b93, Z3 4.16.0, and CVC5 1.3.4.
+The locally verified environment uses moon 0.1.20261207, moonc v1.0.0-rc2+ca74ebe6d, Z3 4.16.0, and CVC5 1.3.4.
 In this toolchain, `moon prove` automatically uses `~/.moon/share/why3`. No separate Why3 installation is needed.
 The `just` proof recipes generate `_build/why3/why3.conf` with Z3 and CVC5 encodings for bitvectors, quantified laws and real-valued IEEE models.
 Proof results appear in `*.proof.json` files under `_build/verif/`; workspaces nest reports by full package path.
