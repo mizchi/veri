@@ -1,0 +1,10 @@
+import {
+  "mizchi/veri/arrays",
+  "mizchi/veri/arrays/range",
+  "mizchi/veri/integer",
+  "mizchi/veri/relations",
+  "mizchi/veri/seq",
+  "mizchi/veri/seq/order",
+}
+
+proof_enabled = true

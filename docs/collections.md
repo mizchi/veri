@@ -82,6 +82,18 @@ use mathematical indices and [Why3 map](https://why3.org/stdlib/map.html)
 range equality/exchange. `copied` always reads the **pre-state** source, including
 for overlap. These lemmas do not establish full runtime correspondence.
 
+`arrays/sequence` reads the first `length` cells of a map as a `Seq` (`of_map`, built
+on Why3 `Seq.create`), and `runtime/array.as_seq` does the same for a `FixedArray`.
+Its proved lemmas connect the two vocabularies: a map exchange over `[0, length)` is
+a `Seq` exchange and a permutation; an exchange inside `[start, stop)` with the
+cells outside unchanged is a `permutation_sub` of that segment; the map `swap`
+equals the `Seq` swap; and permutations and segment permutations chain.
+`runtime/array.exchanged_permutation` states the step for two arrays. This is the
+receiving end for in-place algorithms: once a contract can name the pre-state, a
+swap-based sort can state `@seq.permutation(as_seq(old(array)), as_seq(array))`
+and discharge each swap with these lemmas. Until then, nothing here proves an
+in-place runtime function.
+
 The current compiler has no usable `old(...)` contract expression, and
 `proof_let` snapshots cause a compiler assertion failure. Consequently, complete
 before/after correspondence, preservation outside the written range, unchanged

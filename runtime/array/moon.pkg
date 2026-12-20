@@ -2,7 +2,9 @@ import {
   "moonbitlang/core/debug",
   "mizchi/veri/arrays",
   "mizchi/veri/arrays/range",
+  "mizchi/veri/arrays/sequence",
   "mizchi/veri/integer",
+  "mizchi/veri/seq",
 }
 
 import {

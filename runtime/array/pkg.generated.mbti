@@ -4,15 +4,26 @@ package "mizchi/veri/runtime/array"
 import {
   "mizchi/veri/arrays",
   "mizchi/veri/integer",
+  "mizchi/veri/seq",
   "moonbitlang/core/debug",
 }
 
 // Values
+pub fn[T] as_seq(FixedArray[T]) -> @seq.Seq[T]
+
+pub fn[T] as_seq_get(FixedArray[T], Int32) -> Unit
+
+pub fn[T] as_seq_length(FixedArray[T]) -> Unit
+
 pub fn[T] blit(FixedArray[T], FixedArray[T], Range, Int32) -> Bool
 
 pub fn[T] blit_disjoint(FixedArray[T], FixedArray[T], Range, Int32) -> Bool
 
 pub fn[T] copy_within(FixedArray[T], Range, Int32) -> Bool
+
+pub fn[T] exchanged(FixedArray[T], FixedArray[T], Int32, Int32) -> Bool
+
+pub fn[T] exchanged_permutation(FixedArray[T], FixedArray[T], Int32, Int32) -> Unit
 
 pub fn[T] fill(FixedArray[T], T, Range) -> Bool
 
@@ -25,6 +36,8 @@ pub fn range_in_bounds(Int32, Int32, Int32) -> Bool
 pub fn[T] set(FixedArray[T], Int32, T) -> Bool
 
 pub fn[T] swap(FixedArray[T], Int32, Int32) -> Bool
+
+pub fn[T] swap_model_permutation(FixedArray[T], Int32, Int32) -> Unit
 
 pub fn valid_range(Int32, Range) -> Bool
 

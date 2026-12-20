@@ -1,0 +1,105 @@
+///|
+pub lemma[T] of_map_length(cells : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer) where {
+  proof_require: @integer.le(@integer.zero(), length),
+  proof_ensure: @integer.eq(@seq.length(of_map(length, cells)), length),
+} {}
+
+///|
+pub lemma[T] of_map_get(cells : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, index : @integer.Integer) where {
+  proof_require: index_valid(length, index),
+  proof_ensure: @relations.same(@seq.get(of_map(length, cells), index), @arrays.select(cells, index)),
+} {}
+
+///|
+/// Maps that agree on [0, length) give the same sequence.
+pub lemma[T] of_map_equal(before : @arrays.SmtArray[@integer.Integer, T], after : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer) where {
+  proof_require: @integer.le(@integer.zero(), length),
+  proof_require: @range.equal_sub(before, after, @integer.zero(), length),
+  proof_ensure: @seq.eq(of_map(length, before), of_map(length, after)),
+} {}
+
+///|
+/// A map exchange over [0, length) is a sequence exchange.
+pub lemma[T] exchange_of_map(before : @arrays.SmtArray[@integer.Integer, T], after : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, left : @integer.Integer, right : @integer.Integer) where {
+  proof_require: @range.exchange(before, after, @integer.zero(), length, left, right),
+  proof_ensure: @order.exchange(of_map(length, before), of_map(length, after), left, right),
+} {}
+
+///|
+/// A map exchange over [0, length) permutes the sequence.
+pub lemma[T] exchange_permutation(before : @arrays.SmtArray[@integer.Integer, T], after : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, left : @integer.Integer, right : @integer.Integer) where {
+  proof_require: @range.exchange(before, after, @integer.zero(), length, left, right),
+  proof_ensure: @seq.permutation(of_map(length, before), of_map(length, after)),
+} {
+  proof_assert @order.exchange(of_map(length, before), of_map(length, after), left, right)
+}
+
+///|
+/// An exchange inside [start, stop) permutes that segment and keeps the rest.
+pub lemma[T] exchange_permutation_sub(before : @arrays.SmtArray[@integer.Integer, T], after : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, start : @integer.Integer, stop : @integer.Integer, left : @integer.Integer, right : @integer.Integer) where {
+  proof_require: exchanged_within(before, after, length, start, stop, left, right),
+  proof_ensure: @order.permutation_sub(of_map(length, before), of_map(length, after), start, stop),
+} {
+  proof_assert @order.exchange(of_map(length, before), of_map(length, after), left, right)
+}
+
+///|
+/// Two exchanges of the same sequence at the same indices agree.
+pub lemma[T] exchange_unique(xs : @seq.Seq[T], ys : @seq.Seq[T], zs : @seq.Seq[T], i : @integer.Integer, j : @integer.Integer) where {
+  proof_require: @order.exchange(xs, ys, i, j),
+  proof_require: @order.exchange(xs, zs, i, j),
+  proof_ensure: @seq.eq(ys, zs),
+} {
+  proof_assert @integer.eq(@seq.length(ys), @seq.length(zs))
+  proof_assert @relations.same(@seq.get(ys, i), @seq.get(zs, i))
+  proof_assert @relations.same(@seq.get(ys, j), @seq.get(zs, j))
+  proof_assert ∀ k : @integer.Integer, @order.index_valid(ys, k) → @relations.same(@seq.get(ys, k), @seq.get(zs, k))
+}
+
+///|
+/// The map swap and the sequence swap agree on the first length cells.
+pub lemma[T] swap_of_map(cells : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, left : @integer.Integer, right : @integer.Integer) where {
+  proof_require: index_valid(length, left),
+  proof_require: index_valid(length, right),
+  proof_ensure: @seq.eq(of_map(length, @range.swap(cells, left, right)), @order.swap(of_map(length, cells), left, right)),
+} {
+  proof_assert @range.exchange(cells, @range.swap(cells, left, right), @integer.zero(), length, left, right)
+  proof_assert @order.exchange(of_map(length, cells), of_map(length, @range.swap(cells, left, right)), left, right)
+  proof_assert @order.index_valid(of_map(length, cells), left)
+  proof_assert @order.index_valid(of_map(length, cells), right)
+  proof_assert @order.exchange(of_map(length, cells), @order.swap(of_map(length, cells), left, right), left, right)
+}
+
+///|
+pub lemma[T] swap_permutation(cells : @arrays.SmtArray[@integer.Integer, T], length : @integer.Integer, left : @integer.Integer, right : @integer.Integer) where {
+  proof_require: index_valid(length, left),
+  proof_require: index_valid(length, right),
+  proof_ensure: @seq.permutation(of_map(length, cells), of_map(length, @range.swap(cells, left, right))),
+} {
+  proof_assert @range.exchange(cells, @range.swap(cells, left, right), @integer.zero(), length, left, right)
+  proof_assert @order.exchange(of_map(length, cells), of_map(length, @range.swap(cells, left, right)), left, right)
+}
+
+///|
+/// Chain the permutations of successive swaps.
+pub lemma[T] permutation_trans(xs : @seq.Seq[T], ys : @seq.Seq[T], zs : @seq.Seq[T]) where {
+  proof_require: @seq.permutation(xs, ys),
+  proof_require: @seq.permutation(ys, zs),
+  proof_ensure: @seq.permutation(xs, zs),
+} {}
+
+///|
+/// Chain segment permutations, as a recursive in-place sort composes them.
+pub lemma[T] permutation_sub_trans(xs : @seq.Seq[T], ys : @seq.Seq[T], zs : @seq.Seq[T], start : @integer.Integer, stop : @integer.Integer) where {
+  proof_require: @order.permutation_sub(xs, ys, start, stop),
+  proof_require: @order.permutation_sub(ys, zs, start, stop),
+  proof_ensure: @order.permutation_sub(xs, zs, start, stop),
+} {}
+
+///|
+/// A permutation of a segment is a permutation of the whole sequence.
+pub lemma[T] permutation_sub_whole(xs : @seq.Seq[T], ys : @seq.Seq[T], start : @integer.Integer, stop : @integer.Integer) where {
+  proof_require: @order.permutation_sub(xs, ys, start, stop),
+  proof_require: @order.range_valid(xs, start, stop),
+  proof_ensure: @seq.permutation(xs, ys),
+} {}

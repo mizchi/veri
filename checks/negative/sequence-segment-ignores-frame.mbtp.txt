@@ -1,0 +1,5 @@
+///|
+lemma negative_control(before : @arrays.SmtArray[@integer.Integer, Int], after : @arrays.SmtArray[@integer.Integer, Int]) where {
+  proof_require: @range.exchange(before, after, @integer.one(), @integer.from_int(3), @integer.one(), @integer.from_int(2)),
+  proof_ensure: @order.permutation_sub(of_map(@integer.from_int(4), before), of_map(@integer.from_int(4), after), @integer.one(), @integer.from_int(3)),
+} {}

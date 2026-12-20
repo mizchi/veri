@@ -1,0 +1,35 @@
+///|
+pub lemma[T] as_seq_length(array : FixedArray[T]) where {
+  proof_ensure: @integer.eq(@seq.length(as_seq(array)), @integer.from_int(array.length())),
+} {
+  proof_assert @integer.le(@integer.zero(), @integer.from_int(array.length()))
+}
+
+///|
+pub lemma[T] as_seq_get(array : FixedArray[T], index : Int) where {
+  proof_require: 0 <= index,
+  proof_require: index < array.length(),
+  proof_ensure: same(@seq.get(as_seq(array), @integer.from_int(index)), array[index]),
+} {
+  proof_assert same(array[index], @arrays.select(model(array), @integer.from_int(index)))
+}
+
+///|
+/// The receiving end for in-place algorithms: one exchange permutes the cells.
+pub lemma[T] exchanged_permutation(before : FixedArray[T], after : FixedArray[T], left : Int, right : Int) where {
+  proof_require: exchanged(before, after, left, right),
+  proof_ensure: @seq.permutation(as_seq(before), as_seq(after)),
+} {}
+
+///|
+/// Swapping the model of an array permutes its cells.
+pub lemma[T] swap_model_permutation(array : FixedArray[T], left : Int, right : Int) where {
+  proof_require: 0 <= left,
+  proof_require: left < array.length(),
+  proof_require: 0 <= right,
+  proof_require: right < array.length(),
+  proof_ensure: @seq.permutation(as_seq(array), @sequence.of_map(@integer.from_int(array.length()), @range.swap(model(array), @integer.from_int(left), @integer.from_int(right)))),
+} {
+  proof_assert @sequence.index_valid(@integer.from_int(array.length()), @integer.from_int(left))
+  proof_assert @sequence.index_valid(@integer.from_int(array.length()), @integer.from_int(right))
+}

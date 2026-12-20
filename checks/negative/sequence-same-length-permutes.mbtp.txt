@@ -1,0 +1,4 @@
+///|
+lemma negative_control(before : @arrays.SmtArray[@integer.Integer, Int], after : @arrays.SmtArray[@integer.Integer, Int]) where {
+  proof_ensure: @seq.permutation(of_map(@integer.from_int(3), before), of_map(@integer.from_int(3), after)),
+} {}

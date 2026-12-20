@@ -29,6 +29,7 @@ Proof bindings cover finite sets, sequences, lists, bags, finite maps, binary tr
 | `runtime/uint32` / `runtime/uint64` | Wrapping add/sub implementations | Direct BV contracts for add/sub/less under both integer preludes; Z3 differential checks |
 | `runtime/array` | FixedArray reads, writes, swaps, fills and range copies | Safe bounds and operation contracts; full before/after correspondence is checked by QuickCheck |
 | `arrays/range` | Mathematical range and before/after models | Frame preservation, swap, fill and copy lemmas |
+| `arrays/sequence` | The cells of a map or FixedArray as a `Seq` (`of_map`, `runtime/array.as_seq`) | Map exchange/swap ↔ `Seq` exchange/swap, permutation and segment permutation, chaining |
 | `runtime/text` | Validated SMT-compatible text | Code point length, char_at, and substring checked against Z3 |
 | `examples/bridges` | Runtime bridge clients | Contracts compose across module boundaries |
 | `runtime/float32` / `runtime/float64` | Runtime FP APIs and exact reference comparisons | Arithmetic, sqrt, neg/abs, comparisons, classification, and non-NaN bit roundtrips |

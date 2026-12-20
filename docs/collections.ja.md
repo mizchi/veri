@@ -79,6 +79,17 @@ test "range updates" {
 `copied` は重複範囲でも必ず**更新前**のコピー元を参照する。
 このモデルの証明だけで実行時実装との完全な対応が証明されるわけではない。
 
+`arrays/sequence` は map の先頭 `length` 個のセルを `Seq` として読む（`of_map`。
+Why3 の `Seq.create` を使う）。`runtime/array.as_seq` は同じことを `FixedArray` に対して行う。
+証明済みの補題は 2 つの語彙をつなぐ。`[0, length)` 上の map の交換は `Seq` の交換であり
+並べ替えであること、`[start, stop)` 内の交換で外側のセルが変わらなければその区間の
+`permutation_sub` であること、map の `swap` と `Seq` の swap が一致すること、
+並べ替えと区間の並べ替えが連結できること。`runtime/array.exchanged_permutation` は
+2 つの配列についての 1 手分を述べる。これはインプレースのアルゴリズムの受け皿で、
+契約で更新前の状態を参照できるようになれば、swap によるソートは
+`@seq.permutation(as_seq(old(array)), as_seq(array))` を述べ、各 swap をこれらの補題で示せる。
+それまでは、ここにある補題だけでインプレースの実行時関数が証明されるわけではない。
+
 現行コンパイラでは契約内の `old(...)` が使えず、`proof_let` による snapshot は
 内部の assertion failure になる。そのため、更新前後の完全な対応、更新範囲外の保存、
 失敗時に変更しないこと、重複コピーの内容は、snapshot を使う独立した参照実装と
