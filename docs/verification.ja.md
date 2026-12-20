@@ -31,7 +31,7 @@ Why3 の同時ソルバー数と最終段階の制限秒数を調整する。ロ
 偽の命題に対する検証レポートがある場合だけ負例の拒否として扱う。
 Apalache は生成した大きな遷移関係を型検査できるよう `JVM_ARGS=-Xss16m` を設定する。
 
-MoonBit の版は [.github/toolchain.env](../.github/toolchain.env) で選ぶ（既定は `latest`）。
+MoonBit の版は [.github/toolchain.env](../.github/toolchain.env) で選ぶ（既定は `latest`。コンパイラと core の版を揃えるため、最初に一度だけ版を解決する）。
 ツールチェインと依存のキャッシュは1日で切り替わるため、新しいリリースは1日以内に CI に反映される。
 過去の実行を再現するときは `VERI_MOON_VERSION` にその版を、必要なら SHA-256 も設定する。
 上流の版別アーカイブは60日で削除される。

@@ -36,7 +36,7 @@ timeout still fails the check; rejection requires a report for the false goal.
 Apalache uses `JVM_ARGS=-Xss16m` for typechecking large generated transition relations.
 
 [.github/toolchain.env](../.github/toolchain.env) selects the MoonBit release
-(`latest` by default). Cached toolchains and dependencies expire daily, so a new
+(`latest` by default, resolved once so the compiler and core match). Cached toolchains and dependencies expire daily, so a new
 release reaches CI within a day. To reproduce an older run, set
 `VERI_MOON_VERSION` to that version and, optionally, its SHA-256 digests. Upstream
 keeps versioned archives for 60 days.
