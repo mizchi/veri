@@ -15,6 +15,11 @@ fetch_verified() {
   local url=$1 digest=$2 destination=$3
   curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
     "$url" --output "$destination"
+  # The unpinned MoonBit release has no fixed digest; record the one received.
+  if [[ -z "$digest" ]]; then
+    sha256sum "$destination"
+    return
+  fi
   printf '%s  %s\n' "$digest" "$destination" | sha256sum --check --status
 }
 

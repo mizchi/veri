@@ -21,7 +21,7 @@ test "quickcheck: set traces and algebra match distinct arrays with constant has
         match (tag % 4).abs() {
           0 => {
             let fresh = !expected.contains(key)
-            if actual.add_and_check(key) != fresh {
+            if actual.insert_and_check(key) != fresh {
               return false
             }
             if fresh {

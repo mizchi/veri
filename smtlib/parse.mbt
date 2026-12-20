@@ -193,7 +193,9 @@ fn parse_numeral(text : StringView) -> @bigint.BigInt raise SmtError {
       raise Malformed("Expected a numeral: \{text}")
     }
   }
-  @bigint.BigInt::from_string(text.to_owned())
+  @string.parse_bigint(text) catch {
+    _ => raise Malformed("Expected a numeral: \{text}")
+  }
 }
 
 ///|

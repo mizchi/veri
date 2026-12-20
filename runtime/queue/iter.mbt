@@ -3,7 +3,7 @@
 /// Each iterator owns its traversal state; the queue remains unchanged.
 pub fn[T] Queue::iter(self : Queue[T]) -> Iter[T] {
   let mut rest = self
-  Iter::new(fn() {
+  Iter(fn() {
     match rest.pop() {
       None => None
       Some((value, tail)) => {

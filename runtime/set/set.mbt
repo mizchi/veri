@@ -14,7 +14,7 @@ pub fn[K : Hash + Eq] matches_elements(
   }
   let seen : Set[K] = Set([])
   for key in elements {
-    if !seen.add_and_check(key) || !value.contains(key) {
+    if !seen.insert_and_check(key) || !value.contains(key) {
       return false
     }
   }

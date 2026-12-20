@@ -67,7 +67,7 @@ pub(all) struct Limits {
   max_query_bytes : Int32
   max_output_bytes : Int32
 }
-pub fn Limits::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Limits::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Limits::new(timeout_ms? : Int32, memory_mb? : Int32, max_query_bytes? : Int32, max_output_bytes? : Int32) -> Self
 pub fn Limits::to_json(Self) -> @json.Json
 
@@ -87,7 +87,7 @@ pub(all) struct Model[Snapshot] {
   justice : Array[Int32]
   exploration : Scope?
 }
-pub fn[Snapshot : @json.FromJson] Model::from_json(@json.Json, @json.JsonPath) -> Self[Snapshot] raise @json.JsonDecodeError
+pub fn[Snapshot : @json.FromJson] Model::from_json(@json.Json, @json.DecodeContext) -> Self[Snapshot] raise @json.JsonDecodeError
 pub fn[Snapshot : @json.ToJson] Model::to_json(Self[Snapshot]) -> @json.Json
 
 #derive(Eq, @debug.Debug)
@@ -98,7 +98,7 @@ pub(all) enum Property {
   Deadlock(String)
 }
 pub fn Property::equal(Self, Self) -> Bool
-pub fn Property::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Property::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Property::not_equal(Self, Self) -> Bool
 pub fn Property::to_json(Self) -> @json.Json
 pub fn Property::to_repr(Self) -> @debug.Repr
@@ -112,7 +112,7 @@ pub(all) struct Scope {
   depths : Array[Int32]
   frontier : Array[Int32]
 }
-pub fn Scope::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Scope::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Scope::to_json(Self) -> @json.Json
 
 pub(all) struct Spec[S, E, Snapshot] {
@@ -127,7 +127,7 @@ pub fn[S, E, J] Spec::holds(Self[S, E, J], S, String) -> Bool?
 
 #derive(@json.FromJson)
 type WireProperty
-pub fn WireProperty::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn WireProperty::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Witness {
@@ -136,7 +136,7 @@ pub(all) struct Witness {
   loop_start : Int32?
 }
 pub fn Witness::equal(Self, Self) -> Bool
-pub fn Witness::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Witness::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Witness::not_equal(Self, Self) -> Bool
 pub fn Witness::to_json(Self) -> @json.Json
 pub fn Witness::to_repr(Self) -> @debug.Repr

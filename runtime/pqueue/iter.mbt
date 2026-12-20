@@ -3,7 +3,7 @@
 /// Extraction is lazy and leaves the original queue unchanged.
 pub fn IntMinQueue::iter(self : IntMinQueue) -> Iter[Int32] {
   let mut rest = self
-  Iter::new(fn() {
+  Iter(fn() {
     match rest.pop() {
       None => None
       Some((value, tail)) => {

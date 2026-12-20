@@ -26,7 +26,7 @@ pub fn[T] List::from_iter(iter : Iter[T]) -> List[T] {
 /// Each call creates an independent, consuming iterator. Runtime-tested.
 pub fn[T] List::iter(self : List[T]) -> Iter[T] {
   let mut rest = self
-  Iter::new(fn() {
+  Iter(fn() {
     match rest {
       Nil => None
       Cons(value, tail) => {
