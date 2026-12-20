@@ -96,19 +96,21 @@ just package-check # 公開用 ZIP から日英 README の最小例を実行・�
 
 `just loop-capabilities` は `checks/capabilities/` の小さな例を既定の prelude で証明し、
 `_build/loop-capabilities.json` に記録する。各 probe は今の挙動を期待値とし、どちら向きに
-変わっても失敗する。そのため、コンパイラ側で直ったことや後退したことに気づける。`ci-check` で実行する。
+変わっても失敗する。そのため、コンパイラ側で直ったことや後退したことに気づける。「証明できない」とする probe は、
+ソルバーの異常がなく、期待したゴールと種類（ループなら `VC for probe`、事後条件なら `postcondition`）で
+失敗することを確かめる。`ci-check` で実行する。
 
 | probe | 今の挙動 |
 | --- | --- |
 | `loop-measure-linear` | `i < n` のような条件では尺度が推論される。 |
-| `loop-measure-conjunction`、`loop-measure-nonlinear` | `&&` を含む条件や `i * i < m` では作られず、ループの VC が証明できない。 |
+| `loop-measure-conjunction`、`loop-measure-nonlinear`、`loop-measure-le` | `&&` を含む条件、`i * i < m`、`j <= n` では作られず、事後条件が自明でもループの VC が証明できない。 |
 | `loop-measure-break` | 線形の条件なら、`break` があるだけでは尺度は妨げられない。 |
 | `loop-measure-continue-exit` | 回避策: 条件は `i < n` のままにし、早く抜けるときは `continue n` と書く。 |
 | `loop-measure-clause` | ループの `where` には尺度を書けない。`proof_decrease` は `moon check` で拒否される。 |
 | `decrease-sub`、`decrease-span` | 関数の `proof_decrease: hi - lo` は拒否される（`sub` は論理関数でない）。`.mbtp` の関数 `span(lo, hi)` なら通る。 |
-| `type-int-counter`、`type-int64-counter` | 同じ数え上げのループが、`Int` では証明でき、`Int64` では証明できない。 |
+| `type-int-counter`、`type-int64-counter` | 同じ数え上げのループに、`Int` なら尺度が作られ、`Int64` では作られない。 |
 | `type-int64-div`、`type-uint64-div` | `x / 2 <= x` は `Int64`（`x >= 0`）なら証明でき、`UInt64` ではできない。 |
-| `type-array-write-lt`、`type-array-write-le` | 配列に書き込むループは、`j < n + 1` なら証明でき、`j <= n` ではできない。 |
+| `type-array-write-lt`、`type-array-write-le` | 配列に書き込むループは、`j < n + 1` なら証明でき、`j <= n` ではできない。原因は書き込みではなく `<=` の条件（`loop-measure-le`）。 |
 | `type-nested-array-write` | 外側のループの中で配列に書き込む内側のループがあっても、配列の長さは保たれる。 |
 | `type-break-value` | `break i` で抜けると、不変条件から分かっていた `i` の情報がループの結果では失われる。 |
 

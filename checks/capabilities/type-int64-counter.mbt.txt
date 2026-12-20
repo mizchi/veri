@@ -1,13 +1,10 @@
 ///|
 pub fn probe(n : Int64) -> Int64 where {
-  proof_require: 1L <= n,
-  proof_ensure: result => 0L <= result,
+  proof_ensure: result => result == result,
 } {
-  for i = 1L, s = 0L; i < n; {
-    continue i + 1L, s + 1L
+  for i = 1L; i < n; {
+    continue i + 1L
   } nobreak {
-    s
-  } where {
-    proof_invariant: 0L <= s,
+    i
   }
 }

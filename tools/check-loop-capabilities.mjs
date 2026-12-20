@@ -10,17 +10,21 @@ import { configureWhy3 } from "./why3-config.mjs";
 // is noticed and the expectation and docs can be updated together.
 //
 // accepted     moon prove proves every goal
-// unproved     moon check passes; moon prove leaves the named goal unproved
+// unproved     moon check passes; the solvers run without failure and leave
+//              the named goal unproved with the expected explanation
+//              ("VC for probe" for the whole loop, "postcondition" for ensures)
 // unsupported  moon check or moon prove rejects the source with the diagnostic
 const config = configureWhy3();
 const probes = [
   // Termination measures for functional loops (issue #7, A3).
   {name: "loop-measure-linear", status: "accepted",
     claim: "a loop guarded by i < n gets an inferred measure"},
-  {name: "loop-measure-conjunction", status: "unproved", goal: "probe'vc",
+  {name: "loop-measure-conjunction", status: "unproved", goal: "probe'vc", explanation: "VC for probe",
     claim: "a guard with && (i < 1000 && x > 1) gets no measure"},
-  {name: "loop-measure-nonlinear", status: "unproved", goal: "probe'vc",
+  {name: "loop-measure-nonlinear", status: "unproved", goal: "probe'vc", explanation: "VC for probe",
     claim: "a nonlinear guard (i * i < m) gets no measure"},
+  {name: "loop-measure-le", status: "unproved", goal: "probe'vc", explanation: "VC for probe",
+    claim: "a guard written j <= n gets no measure"},
   {name: "loop-measure-break", status: "accepted",
     claim: "break does not block the measure of a linear guard"},
   {name: "loop-measure-continue-exit", status: "accepted",
@@ -35,20 +39,20 @@ const probes = [
     claim: "workaround: proof_decrease through a .mbtp logic function"},
   // Gaps that depend on the integer type or the loop shape (issue #7, A4).
   {name: "type-int-counter", status: "accepted",
-    claim: "an Int counter loop terminates"},
-  {name: "type-int64-counter", status: "unproved", goal: "probe'vc",
+    claim: "an Int counter loop gets a measure"},
+  {name: "type-int64-counter", status: "unproved", goal: "probe'vc", explanation: "VC for probe",
     claim: "the same counter loop over Int64 does not"},
   {name: "type-int64-div", status: "accepted",
     claim: "Int64 x / 2 <= x for x >= 0"},
-  {name: "type-uint64-div", status: "unproved", goal: "probe'vc",
+  {name: "type-uint64-div", status: "unproved", goal: "probe'vc", explanation: "postcondition",
     claim: "UInt64 x / 2 <= x"},
   {name: "type-array-write-lt", status: "accepted",
-    claim: "an array-writing loop guarded by j < n + 1"},
-  {name: "type-array-write-le", status: "unproved", goal: "probe'vc",
-    claim: "the same loop guarded by j <= n"},
+    claim: "workaround: an array-writing loop guarded by j < n + 1"},
+  {name: "type-array-write-le", status: "unproved", goal: "probe'vc", explanation: "VC for probe",
+    claim: "the same loop guarded by j <= n (see loop-measure-le)"},
   {name: "type-nested-array-write", status: "accepted",
     claim: "an inner array-writing loop inside an outer loop keeps the length"},
-  {name: "type-break-value", status: "unproved", goal: "probe'vc",
+  {name: "type-break-value", status: "unproved", goal: "probe'vc", explanation: "postcondition",
     claim: "the value of break i is not known after the loop"},
 ];
 
@@ -104,9 +108,13 @@ for (const probe of probes) {
       if (proved.status === 0 && result?.result === "success" && result.summary.valid >= 1) {
         observed = "accepted";
       } else if (result && result.result !== "success") {
-        const goals = result.failures.map(failure => failure.goal);
-        observed = goals.includes(probe.goal) ? "unproved" : "unproved-other";
-        detail = goals.join(", ") + "\n" + proved.diagnostics;
+        // A solver crash or internal failure is not evidence of a gap.
+        const failed = result.summary.failure > 0 ? "solver-failure" : undefined;
+        const matched = result.failures.some(failure =>
+          failure.goal === probe.goal && failure.explanation === probe.explanation);
+        observed = failed ?? (matched ? "unproved" : "unproved-other");
+        detail = result.failures.map(failure => `${failure.goal} (${failure.explanation}: ${failure.result})`).join(", ") +
+          "\n" + proved.diagnostics;
       } else if (probe.phase === "prove" && proved.diagnostics.includes(probe.diagnostic)) {
         observed = "unsupported";
       } else {

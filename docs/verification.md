@@ -102,19 +102,21 @@ tools; `just package-check` verifies its contents and the consumer quickstart.
 `just loop-capabilities` proves small fixtures in `checks/capabilities/` under
 the default prelude and records `_build/loop-capabilities.json`. Each probe
 expects the current behaviour, and the check fails when one changes in either
-direction, so a compiler fix or regression is noticed. It runs in `ci-check`.
+direction, so a compiler fix or regression is noticed. An unproved probe must
+fail on the expected goal and explanation (`VC for probe` for the loop,
+`postcondition` for an ensure) with no solver failure. It runs in `ci-check`.
 
 | Probe | Current behaviour |
 | --- | --- |
 | `loop-measure-linear` | A guard such as `i < n` gets an inferred measure. |
-| `loop-measure-conjunction`, `loop-measure-nonlinear` | Guards with `&&` or `i * i < m` get none; the loop's VC stays unproved. |
+| `loop-measure-conjunction`, `loop-measure-nonlinear`, `loop-measure-le` | Guards with `&&`, `i * i < m` or `j <= n` get none; the loop's VC stays unproved even with a trivial postcondition. |
 | `loop-measure-break` | `break` alone does not block the measure of a linear guard. |
 | `loop-measure-continue-exit` | Workaround: keep `i < n` and leave early with `continue n`. |
 | `loop-measure-clause` | A loop `where` accepts no measure: `proof_decrease` there is rejected by `moon check`. |
 | `decrease-sub`, `decrease-span` | A function's `proof_decrease: hi - lo` is rejected (`sub` is not a logic function); a `.mbtp` function `span(lo, hi)` works. |
-| `type-int-counter`, `type-int64-counter` | The same counting loop proves over `Int` and stays unproved over `Int64`. |
+| `type-int-counter`, `type-int64-counter` | The same counting loop gets a measure over `Int` and none over `Int64`. |
 | `type-int64-div`, `type-uint64-div` | `x / 2 <= x` proves for `Int64` (`x >= 0`) and stays unproved for `UInt64`. |
-| `type-array-write-lt`, `type-array-write-le` | An array-writing loop proves with `j < n + 1` and stays unproved with `j <= n`. |
+| `type-array-write-lt`, `type-array-write-le` | An array-writing loop proves with `j < n + 1` and stays unproved with `j <= n`, because of the `<=` guard (`loop-measure-le`), not the write. |
 | `type-nested-array-write` | An inner array-writing loop inside an outer loop keeps the array length. |
 | `type-break-value` | After `break i`, the loop's result loses what the invariant knew about `i`. |
 
