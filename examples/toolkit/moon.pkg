@@ -2,6 +2,7 @@ import {
   "mizchi/veri/runtime/map",
   "mizchi/veri/runtime/set",
   "mizchi/veri/runtime/search",
+  "mizchi/veri/runtime/sort",
   "mizchi/veri/runtime/union_find",
   "mizchi/veri/runtime/bytes/cursor",
   "mizchi/veri/integer",

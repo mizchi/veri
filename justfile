@@ -45,7 +45,7 @@ prove-collections-machine: prover-config
 
 # Order, arithmetic and real/IEEE error models under checked machine integers.
 prove-foundations-machine: prover-config
-    for foundation_package in relations seq/order integer/laws integer/aggregate/laws number/laws number/parity real/laws ieee754/error ieee754/error/operations runtime/number runtime/int32 runtime/int64 runtime/conversion runtime/bytes algebra encoding encoding/bitvector graph fset fmap runtime/search union_find runtime/graph/checker runtime/graph/topology runtime/graph; do MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon prove "$foundation_package" --target-dir _build/foundations-machine --why3-config _build/why3/why3.conf || exit; done
+    for foundation_package in relations seq/order integer/laws integer/aggregate/laws number/laws number/parity real/laws ieee754/error ieee754/error/operations runtime/number runtime/int32 runtime/int64 runtime/conversion runtime/bytes algebra encoding encoding/bitvector graph fset fmap runtime/search runtime/sort union_find runtime/graph/checker runtime/graph/topology runtime/graph; do MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon prove "$foundation_package" --target-dir _build/foundations-machine --why3-config _build/why3/why3.conf || exit; done
     MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon -C examples prove foundations --target-dir _build/foundations-machine --why3-config ../_build/why3/why3.conf
     MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon -C examples prove toolkit --target-dir _build/foundations-machine --why3-config ../_build/why3/why3.conf
 
@@ -80,7 +80,7 @@ verify-graph: check prove-graph
 
 # New core bridges, search contracts, topology, partitions and cursor composition.
 prove-extensions: prover-config
-    for extension_package in fset fmap runtime/search union_find encoding graph runtime/graph/checker runtime/graph/topology runtime/graph; do moon prove "$extension_package" --why3-config _build/why3/why3.conf || exit; MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon prove "$extension_package" --target-dir _build/extensions-machine --why3-config _build/why3/why3.conf || exit; done
+    for extension_package in fset fmap runtime/search runtime/sort union_find encoding graph runtime/graph/checker runtime/graph/topology runtime/graph; do moon prove "$extension_package" --why3-config _build/why3/why3.conf || exit; MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon prove "$extension_package" --target-dir _build/extensions-machine --why3-config _build/why3/why3.conf || exit; done
     moon -C examples prove toolkit --why3-config ../_build/why3/why3.conf
     MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon -C examples prove toolkit --target-dir _build/extensions-machine --why3-config ../_build/why3/why3.conf
 
@@ -90,8 +90,8 @@ graph-capabilities:
 
 # Shrinking properties, regressions, proof laws and false controls.
 verify-extensions: check core-capabilities graph-capabilities prove-extensions
-    just negative fset fmap runtime/search union_find graph runtime/graph/checker runtime/graph runtime/graph/topology
-    for extension_target in js wasm wasm-gc native; do moon test runtime/map runtime/set runtime/search runtime/union_find runtime/bytes/cursor runtime/graph runtime/graph/checker runtime/graph/topology --target "$extension_target" --deny-warn || exit; moon test runtime/map runtime/set runtime/search runtime/union_find runtime/bytes/cursor runtime/graph runtime/graph/checker runtime/graph/topology --release --target "$extension_target" --deny-warn || exit; done
+    just negative fset fmap runtime/search runtime/sort union_find graph runtime/graph/checker runtime/graph runtime/graph/topology
+    for extension_target in js wasm wasm-gc native; do moon test runtime/map runtime/set runtime/search runtime/sort runtime/union_find runtime/bytes/cursor runtime/graph runtime/graph/checker runtime/graph/topology --target "$extension_target" --deny-warn || exit; moon test runtime/map runtime/set runtime/search runtime/sort runtime/union_find runtime/bytes/cursor runtime/graph runtime/graph/checker runtime/graph/topology --release --target "$extension_target" --deny-warn || exit; done
 
 # Compare collection workloads with core and save unrounded results and ratios.
 bench target="native":

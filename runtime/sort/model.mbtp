@@ -1,0 +1,113 @@
+///|
+predicate source_index(n : Int, index : Int) { 0 <= index && index < n }
+
+///|
+predicate occurrence(order : FixedArray[Int], index : Int, position : Int) {
+  0 <= position && position < order.length() && order[position] == index
+}
+
+///|
+predicate occurs(order : FixedArray[Int], index : Int) {
+  ∃ position : Int, occurrence(order, index, position)
+}
+
+///|
+predicate unique_prefix(order : FixedArray[Int], stop : Int) {
+  ∀ i : Int, ∀ j : Int, 0 <= i && i < stop && 0 <= j && j < stop && order[i] == order[j] → i == j
+}
+
+///|
+/// `order` lists every source index in `[0, n)` exactly once.
+pub predicate index_permutation(n : Int, order : FixedArray[Int]) {
+  n == order.length() &&
+  (∀ i : Int, 0 <= i && i < n → source_index(n, order[i])) &&
+  unique_prefix(order, n) &&
+  (∀ index : Int, source_index(n, index) → occurs(order, index))
+}
+
+///|
+predicate gathered_prefix(source : FixedArray[Int], values : FixedArray[Int], order : FixedArray[Int], stop : Int) {
+  ∀ i : Int, 0 <= i && i < stop → source_index(source.length(), order[i]) && values[i] == source[order[i]]
+}
+
+///|
+/// Position `i` of `values` holds the source element at index `order[i]`.
+pub predicate gathered(source : FixedArray[Int], values : FixedArray[Int], order : FixedArray[Int]) {
+  values.length() == order.length() && gathered_prefix(source, values, order, order.length())
+}
+
+///|
+/// `values` is `source` reordered by the index permutation `order`, in ascending order.
+pub predicate sorted_permutation(source : FixedArray[Int], values : FixedArray[Int], order : FixedArray[Int]) {
+  index_permutation(source.length(), order) &&
+  gathered(source, values, order) &&
+  @search.ordered(values)
+}
+
+///|
+predicate inverse_prefix(order : FixedArray[Int], positions : FixedArray[Int], stop : Int) {
+  ∀ i : Int, 0 <= i && i < stop → source_index(positions.length(), order[i]) && positions[order[i]] == i
+}
+
+///|
+predicate position_entries(order : FixedArray[Int], positions : FixedArray[Int], stop : Int) {
+  ∀ index : Int, 0 <= index && index < stop → occurrence(order, index, positions[index])
+}
+
+///|
+lemma position_covers(order : FixedArray[Int], positions : FixedArray[Int], index : Int) where {
+  proof_require: position_entries(order, positions, positions.length()),
+  proof_require: source_index(positions.length(), index),
+  proof_ensure: occurs(order, index),
+} {
+  proof_assert occurrence(order, index, positions[index])
+}
+
+///|
+lemma position_certificate(
+  source : FixedArray[Int],
+  values : FixedArray[Int],
+  order : FixedArray[Int],
+  positions : FixedArray[Int],
+) where {
+  proof_require: source.length() == order.length(),
+  proof_require: values.length() == order.length(),
+  proof_require: positions.length() == order.length(),
+  proof_require: inverse_prefix(order, positions, order.length()),
+  proof_require: position_entries(order, positions, positions.length()),
+  proof_require: gathered_prefix(source, values, order, order.length()),
+  proof_require: @search.ordered(values),
+  proof_ensure: sorted_permutation(source, values, order),
+} {}
+
+///|
+predicate stored_at(values : FixedArray[Int], value : Int, position : Int) {
+  0 <= position && position < values.length() && values[position] == value
+}
+
+///|
+/// `value` is stored somewhere in `values`.
+pub predicate appears(values : FixedArray[Int], value : Int) {
+  ∃ position : Int, stored_at(values, value, position)
+}
+
+///|
+/// Every source element appears in the sorted values: the certificate is a bijection.
+pub lemma sorted_permutation_covers(
+  source : FixedArray[Int],
+  values : FixedArray[Int],
+  order : FixedArray[Int],
+  index : Int,
+) where {
+  proof_require: sorted_permutation(source, values, order),
+  proof_require: source_index(source.length(), index),
+  proof_ensure: appears(values, source[index]),
+} {
+  proof_assert occurs(order, index)
+}
+
+///|
+/// The certificate is a sorted permutation of `source`.
+pub predicate certified(source : FixedArray[Int], certificate : SortCertificate) {
+  sorted_permutation(source, certificate.values, certificate.order)
+}

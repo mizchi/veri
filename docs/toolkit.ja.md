@@ -22,6 +22,21 @@
 core のインプレースソートを検査するときは、ソート前のコピーを `before` に渡す。
 この Map ベースの結果検査器は差分テストが保証の境界である。
 
+`runtime/sort` は、証明済みの代替である。`sort_with_certificate(source)` は
+`SortCertificate` を返す。中身は整列したコピー `values` と、各要素の元の添字 `order` で、
+`values[i] == source[order[i]]` が成り立つ。`source` は変更しない。
+`check_sort(source, certificate)`（3 つの配列を直接渡す `check_sorted_permutation` も同じ）は
+O(n) 時間・O(n) 空間で、事前条件を持たない。**検査器の本体は通常・機械整数モデルの両方で証明する。**
+受理すると、次の 3 つが証明される。`order` が元の添字を 1 回ずつ並べたものであること、
+各値が対応する元の要素と等しいこと、`values` が昇順（`@search.ordered`）であること。
+証明書は全単射なので、これは並べ替えになる。`sorted_permutation_covers` から、元の要素が
+どれも `values` に現れることを導ける。利用側は `certified` / `sorted_permutation` を契約に使う。
+`examples/toolkit.certified_lower_bound` は、受理した証明書を検証済みの `lower_bound` に
+そのまま渡す。生成側は信頼しない。生成側は添字に対する core の安定ソートで、差分テストで検査する。
+検査器の判定は、壊した証明書について独立した O(n²) の参照実装と比べる。
+インプレースのソートは証明の対象外である。`old(...)` が無いので、配列を書き換え前の
+自分自身と契約で関係づけられない。そのため証明書は、別の配列である `source` を参照する。
+
 `Graph::topological_sort()` は `Ordered(order)` または `Cyclic(cycle)` を返す。
 両方の証明書は `FixedArray[Int]` で、順序は全頂点の並べ替え、閉路は先頭頂点を末尾に
 繰り返した単純閉路（自己辺なら `[v, v]`）。`graph.check_topology(witness)` で判定ごと検査できる。
