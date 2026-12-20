@@ -1,0 +1,4 @@
+///|
+fn negative_control() -> Bool where { proof_ensure: accepted => accepted } {
+  check_sorted_permutation([1, 1], [1, 1], [0, 0])
+}

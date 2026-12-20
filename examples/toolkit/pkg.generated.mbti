@@ -7,10 +7,13 @@ import {
   "mizchi/veri/runtime/graph",
   "mizchi/veri/runtime/graph/checker",
   "mizchi/veri/runtime/list",
+  "mizchi/veri/runtime/sort",
 }
 
 // Values
 pub fn allocation_size(Int32, Int32, Int32) -> Int32?
+
+pub fn certified_lower_bound(FixedArray[Int32], @sort.SortCertificate, Int32) -> Int32
 
 pub fn certify_acyclic(@graph.Graph, FixedArray[Int32]) -> Bool
 

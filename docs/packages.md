@@ -40,6 +40,7 @@ Proof bindings cover finite sets, sequences, lists, bags, finite maps, binary tr
 | `runtime/bytes` | Byte / UInt16 / UInt / UInt64 codecs over BytesView | Proved read bounds and consumed length; native codecs differential-tested |
 | `algebra` | Explicit operation laws and map/fold models | Identity/composition, ordered splits, monoid partitions and commutative reordering |
 | `graph` | Paths, reachability, weights and finite-set certificates | Composition/decomposition, closed sets, feasible-label shortest-path and BFS certificates |
+| `runtime/sort` | Stable sort returning a permutation certificate | Checker body proved under both integer preludes: ascending, gathered from source, each index exactly once |
 | `runtime/graph` | Immutable directed graphs, BFS, Dijkstra and topology | Complete shortest-path/topology checker proofs, independent models, graph/trace shrinking |
 | `examples/toolkit` | Checked allocation, binary headers, aggregation and routes | Cross-module contracts and runtime clients |
 | `smtlib` | SMT-LIB 2 terms, values, scripts, answer parsing and an interpreter | Evaluation compared with native operators on four backends and with Z3 on random terms; see the [SMT-LIB guide](smtlib.md) |

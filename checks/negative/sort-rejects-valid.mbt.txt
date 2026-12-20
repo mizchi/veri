@@ -1,0 +1,5 @@
+///|
+// A correct certificate must remain logically acceptable.
+fn negative_control() -> Bool where { proof_ensure: accepted => !accepted } {
+  check_sorted_permutation([2, 1], [1, 2], [1, 0])
+}

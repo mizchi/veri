@@ -246,6 +246,48 @@
     "machine": true
   },
   {
+    "package": "runtime/sort",
+    "fixture": "sort-accepts-duplicate.mbt.txt",
+    "claim": "sort checker accepts a duplicated source index",
+    "machine": false,
+    "timeoutMs": 300000
+  },
+  {
+    "package": "runtime/sort",
+    "fixture": "sort-accepts-duplicate.mbt.txt",
+    "claim": "sort checker accepts a duplicated source index",
+    "machine": true,
+    "timeoutMs": 300000
+  },
+  {
+    "package": "runtime/sort",
+    "fixture": "sort-accepts-unsorted.mbt.txt",
+    "claim": "sort checker accepts descending values",
+    "machine": false,
+    "timeoutMs": 300000
+  },
+  {
+    "package": "runtime/sort",
+    "fixture": "sort-accepts-unsorted.mbt.txt",
+    "claim": "sort checker accepts descending values",
+    "machine": true,
+    "timeoutMs": 300000
+  },
+  {
+    "package": "runtime/sort",
+    "fixture": "sort-rejects-valid.mbt.txt",
+    "claim": "sort checker rejects a valid certificate (nonvacuity)",
+    "machine": false,
+    "timeoutMs": 300000
+  },
+  {
+    "package": "runtime/sort",
+    "fixture": "sort-rejects-valid.mbt.txt",
+    "claim": "sort checker rejects a valid certificate (nonvacuity)",
+    "machine": true,
+    "timeoutMs": 300000
+  },
+  {
     "package": "union_find",
     "fixture": "union-merges-unrelated.mbtp.txt",
     "claim": "joining two classes also merges an unrelated third class"

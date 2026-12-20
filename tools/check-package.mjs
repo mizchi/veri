@@ -45,6 +45,7 @@ for (const required of ["LICENSE", "README.md", "README.ja.md", "moon.mod",
   "runtime/bytes/codec.mbt", "encoding/encoding.mbtp", "algebra/algebra.mbtp",
   "graph/graph.mbtp", "runtime/graph/graph.mbt",
   "runtime/map/map.mbt", "runtime/set/set.mbt", "runtime/search/search.mbt",
+  "runtime/sort/sort.mbt", "runtime/sort/model.mbtp",
   "runtime/union_find/union_find.mbt", "union_find/partition.mbtp",
   "runtime/graph/checker/relaxation.mbt", "runtime/graph/checker/soundness.mbtp",
   "runtime/graph/checker/certificate.mbt", "runtime/graph/certificate.mbtp",
@@ -80,6 +81,7 @@ try {
     "mizchi/veri/runtime/map",
     "mizchi/veri/runtime/set",
     "mizchi/veri/runtime/search",
+    "mizchi/veri/runtime/sort",
     "mizchi/veri/runtime/union_find",
     "mizchi/veri/runtime/bytes/cursor",
     "mizchi/veri/runtime/int32",
@@ -98,6 +100,8 @@ try {
     assert_true(@map.matches_entries(map, [(1, 2)]))
     assert_true(@set.matches_elements(set, [1]))
     assert_eq(@search.lower_bound([1, 2, 2], 2), 1)
+    let unsorted : FixedArray[Int] = [2, 1, 2]
+    assert_true(@sort.check_sort(unsorted, @sort.sort_with_certificate(unsorted)))
     let uf = @union_find.UnionFind::new(2)
     assert_true(uf.union(0, 1))
     assert_true(uf.same(0, 1))

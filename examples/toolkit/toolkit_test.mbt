@@ -19,3 +19,16 @@ test "checked sizes, binary headers and shortest routes" {
     Some([0, 1, 2]),
   )
 }
+
+///|
+test "certified sort feeds the verified lower bound" {
+  let source : FixedArray[Int32] = [5, 1, 4, 1, 3]
+  let certificate = @sort.sort_with_certificate(source)
+  assert_eq(@toolkit.certified_lower_bound(source, certificate, 3), 2)
+  assert_eq(@toolkit.certified_lower_bound(source, certificate, 6), 5)
+  let forged : @sort.SortCertificate = {
+    values: [1, 1, 3, 4, 5],
+    order: [1, 1, 4, 2, 0],
+  }
+  assert_eq(@toolkit.certified_lower_bound(source, forged, 3), -1)
+}

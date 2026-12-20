@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/veri/runtime/sort"
+
+// Values
+pub fn appears(FixedArray[Int32], Int32) -> Bool
+
+pub fn certified(FixedArray[Int32], SortCertificate) -> Bool
+
+pub fn check_sort(FixedArray[Int32], SortCertificate) -> Bool
+
+pub fn check_sorted_permutation(FixedArray[Int32], FixedArray[Int32], FixedArray[Int32]) -> Bool
+
+pub fn gathered(FixedArray[Int32], FixedArray[Int32], FixedArray[Int32]) -> Bool
+
+pub fn index_permutation(Int32, FixedArray[Int32]) -> Bool
+
+pub fn sort_with_certificate(FixedArray[Int32]) -> SortCertificate
+
+pub fn sorted_permutation(FixedArray[Int32], FixedArray[Int32], FixedArray[Int32]) -> Bool
+
+pub fn sorted_permutation_covers(FixedArray[Int32], FixedArray[Int32], FixedArray[Int32], Int32) -> Unit
+
+// Errors
+
+// Types and methods
+pub(all) struct SortCertificate {
+  values : FixedArray[Int32]
+  order : FixedArray[Int32]
+}
+
+// Type aliases
+
+// Traits

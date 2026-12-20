@@ -24,6 +24,23 @@ precondition. Callers must establish sortedness or check it first.
 runtime. Save a pre-sort copy when checking core's in-place sort. This Map-based
 result checker is differential-tested, not formally proved.
 
+`runtime/sort` is the proved alternative. `sort_with_certificate(source)` returns a
+`SortCertificate` holding a sorted copy `values` and the source index of each
+element, `order`, so that `values[i] == source[order[i]]`. The source is not
+modified. `check_sort(source, certificate)` (or `check_sorted_permutation` on the
+three arrays) takes O(n) time and O(n) space, has no preconditions, and **its body
+is proved under both integer preludes**: acceptance proves that `order` lists every
+source index exactly once, that every value comes from its source index, and that
+`values` is ascending (`@search.ordered`). The certificate is a bijection, so this
+is a permutation: `sorted_permutation_covers` derives that every source element
+appears in `values`. Clients use `certified` / `sorted_permutation` in their
+contracts; `examples/toolkit.certified_lower_bound` passes an accepted certificate
+to the verified `lower_bound` without trusting the producer. The producer is core's
+stable sort on indices and is differential-tested. The checker's verdict is
+compared with an independent O(n²) reference on corrupted certificates. The proof
+does not cover in-place sorting: without `old(...)`, a contract cannot relate an
+array to its own pre-state, so the certificate refers to a separate source array.
+
 `Graph::topological_sort()` returns `Ordered(order)` or `Cyclic(cycle)`, both
 containing `FixedArray[Int]`. The order is a permutation of every vertex; a simple
 cycle repeats its first vertex at the end (`[v, v]` for a self-loop).
