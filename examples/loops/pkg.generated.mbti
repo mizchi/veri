@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "mizchi/veri-examples/loops"
+
+// Values
+pub fn count64(Int32) -> Int64
+
+pub fn count_inclusive(Int32) -> Int32
+
+pub fn half(UInt64) -> UInt64
+
+pub fn index_of(FixedArray[Int32], Int32) -> Int32
+
+pub fn isqrt(Int32) -> Int32
+
+pub fn steps(Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -38,6 +38,7 @@ prove-machine: prover-config
     MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon prove runtime/array --target-dir _build/machine --why3-config _build/why3/why3.conf
     MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon -C examples prove bridges --target-dir _build/machine --why3-config ../_build/why3/why3.conf
     MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon -C examples prove bitvector --target-dir _build/machine --why3-config ../_build/why3/why3.conf
+    MOON_PROVE_PRELUDE_OVERRIDE="$HOME/.moon/lib/prelude_proof_machine_int" moon -C examples prove loops --target-dir _build/machine --why3-config ../_build/why3/why3.conf
 
 # Collection contracts also use mathematical lengths with checked runtime Ints.
 prove-collections-machine: prover-config

@@ -1,0 +1,5 @@
+///|
+/// A logic function lets a contract name `hi - lo` as a measure.
+fn span(lo : Int, hi : Int) -> Int {
+  hi - lo
+}

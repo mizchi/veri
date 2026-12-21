@@ -1,0 +1,5 @@
+import {
+  "mizchi/veri/integer",
+}
+
+proof_enabled = true

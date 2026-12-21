@@ -105,6 +105,7 @@ expects the current behaviour, and the check fails when one changes in either
 direction, so a compiler fix or regression is noticed. An unproved probe must
 fail on the expected goal and explanation (`VC for probe` for the loop,
 `postcondition` for an ensure) with no solver failure. It runs in `ci-check`.
+[Writing loops](loops.md) turns these results into rules with proved examples.
 
 | Probe | Current behaviour |
 | --- | --- |

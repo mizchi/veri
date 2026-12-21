@@ -54,6 +54,7 @@ This minimal proof uses bundled Why3 and Z3 on PATH.
 | [Collections and arrays](docs/collections.md) | Lists, stacks, queues, priority queues, trees, and FixedArray update contracts |
 | [Bitvectors and numeric models](docs/numerics.md) | Fixed-width bits, orders, number theory, reals, and rounding errors |
 | [Verification guide](docs/verification.md) | Solver setup, moon prove, QuickCheck, and shrinking |
+| [Writing loops](docs/loops.md) | Loop and recursion shapes that get a termination measure, with proved examples |
 | [Benchmarks](docs/benchmarks.md) | Core comparisons, measurement conditions, and tuning results |
 | [Proof architecture](docs/architecture.md) | Why3 / SMT-LIB bindings, runtime correspondence, and trusted boundaries |
 | [SMT-LIB terms and runtime values](docs/smtlib.md) | Term builder, runtime type encoding, interpreter, solver sessions, and Z3 differential checks |
