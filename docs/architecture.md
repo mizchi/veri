@@ -56,7 +56,7 @@ only establish that the false claims were not proved; the direct SAT checks supp
 | --- | --- | --- |
 | `Int`, `UInt`, `Int64`, `UInt64` | `@integer.from_int/from_uint/from_int64/from_uint64` → `Integer` | Proof-only numerical projections from the selected MoonBit prelude |
 | `UInt`, `UInt64` | `runtime/uint32`, `runtime/uint64` | `model` encodes the value as Bv32/Bv64; add/sub/mul/div/rem/less prove direct agreement with BV operations under both integer preludes |
-| `Int` / `UInt`, `Int64` / `UInt64` | Their 32-/64-bit encodings | 48 Z3 reference cases for native add/sub/mul/div/rem, bitwise operations, signed/unsigned order, and valid shifts; also check the wrapping adapters |
+| `Int` / `UInt`, `Int64` / `UInt64` | Their 32-/64-bit encodings | 48 Z3 reference cases for native add/sub/mul, unsigned div/rem, bitwise operations, signed/unsigned order, and valid shifts; also check the wrapping adapters |
 | `FixedArray[T]` | `@runtime_array.model(a)` → `SmtArray[Integer, T]`, plus `a.length()` | Reads, range validation and update contracts under both preludes; see [array updates](collections.md#fixedarray-updates-and-ranges) for the limits of before/after proofs |
 | `String` | `@text.from_string(s)` → `@text.Text?` | Validate UTF-16 and the shared alphabet; 72 Z3 reference cases for length, char_at, substring |
 | `Float` / `Double` | binary32 / binary64 encoding | 122 operation cases per format plus 62 precision conversion cases against Z3; native FP operations still lack a universal correspondence proof |
@@ -75,9 +75,9 @@ model(sub(x, y)) = bv.sub(model(x), model(y))
 less(x, y)       = bv.ult(model(x), model(y))
 ```
 
-These hold for all unsigned runtime inputs, with explicit range preconditions in the mathematical model.
+These hold for all unsigned runtime inputs, except that `div` and `rem` require a nonzero divisor, with explicit range preconditions in the mathematical model.
 `model_preserves_value` proves that the logical encoding preserves the unsigned numerical value.
-`model` is proof-only; the verified runtime entry points are `add`, `sub`, and `less`.
+`model` is proof-only; the verified runtime entry points are `add`, `sub`, `mul`, `div`, `rem`, and `less`.
 The proofs concern these adapters and the trusted MoonBit/Why3 translation, not arbitrary native operations.
 
 Native bitwise primitive lowering is not fully supported in this toolchain's proof path.

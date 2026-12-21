@@ -55,7 +55,7 @@ MoonBit の実行時の UTF-16 長とは異なる。`char_at` の返り値は文
 | --- | --- | --- |
 | `Int`・`UInt`・`Int64`・`UInt64` | `@integer.from_int/from_uint/from_int64/from_uint64` → `Integer` | 選択した MoonBit prelude から数値を取り出す証明専用の射影 |
 | `UInt`・`UInt64` | `runtime/uint32`・`runtime/uint64` | `model` で Bv32/Bv64 に写し、add/sub/mul/div/rem/less と BV 演算の一致を両整数モデルで直接証明 |
-| `Int` / `UInt`・`Int64` / `UInt64` | 32 / 64 bit のビット表現 | 組み込みの加減乗除算・剰余・ビット演算・符号付き/符号なし比較・有効なシフトと循環演算アダプターを Z3 の 48 ケースで照合 |
+| `Int` / `UInt`・`Int64` / `UInt64` | 32 / 64 bit のビット表現 | 組み込みの加減乗算・符号なしの除算と剰余・ビット演算・符号付き/符号なし比較・有効なシフトと循環演算アダプターを Z3 の 48 ケースで照合 |
 | `FixedArray[T]` | `@runtime_array.model(a)` → `SmtArray[Integer, T]` と `a.length()` | 読み取り・範囲検査・更新の契約を両モデルで証明。更新前後の証明範囲は[配列の更新](collections.ja.md#fixedarray-の更新と範囲操作)を参照 |
 | `String` | `@text.from_string(s)` → `@text.Text?` | UTF-16 と共通の文字集合を検査し、長さ・char_at・substring を Z3 の 72 ケースで照合 |
 | `Float` / `Double` | binary32 / binary64 のビット表現 | 各型 122 演算ケースと精度変換 62 ケースを Z3 と照合。実演算との全入力の一致証明は未対応 |
@@ -74,9 +74,9 @@ model(sub(x, y)) = bv.sub(model(x), model(y))
 less(x, y)       = bv.ult(model(x), model(y))
 ```
 
-対応する符号なし実行時型の全入力について成立し、数学的モデルでは範囲の事前条件を明記する。
+対応する符号なし実行時型の全入力について成立する（`div`・`rem` は割る数が 0 でない入力に限る）。数学的モデルでは範囲の事前条件を明記する。
 `model_preserves_value` は符号なし数値がモデルへの変換で保存されることを証明する。
-`model` は証明専用で、実行時に使う検証済み関数は `add`・`sub`・`less`。
+`model` は証明専用で、実行時に使う検証済み関数は `add`・`sub`・`mul`・`div`・`rem`・`less`。
 保証の対象はこれらのアダプターと信頼する MoonBit / Why3 の変換であり、任意の組み込み演算全体ではない。
 
 このツールチェインではビット演算の組み込み命令を証明へ変換できない箇所がある。
