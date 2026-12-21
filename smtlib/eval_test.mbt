@@ -52,6 +52,7 @@ test "32-bit bitvector terms compute native UInt and Int results" {
     assert_eq((value_of(ctx, ctx.bv_add(a, b)) : UInt32), @uint32.add(x, y))
     assert_eq((value_of(ctx, ctx.bv_sub(a, b)) : UInt32), @uint32.sub(x, y))
     assert_eq((value_of(ctx, ctx.bv_ult(a, b)) : Bool), @uint32.less(x, y))
+    assert_eq((value_of(ctx, ctx.bv_mul(a, b)) : UInt32), @uint32.mul(x, y))
     assert_eq((value_of(ctx, ctx.bv_mul(a, b)) : UInt32), x * y)
     assert_eq((value_of(ctx, ctx.bv_and(a, b)) : UInt32), x & y)
     assert_eq((value_of(ctx, ctx.bv_or(a, b)) : UInt32), x | y)
@@ -66,6 +67,8 @@ test "32-bit bitvector terms compute native UInt and Int results" {
     if y != 0U {
       assert_eq((value_of(ctx, ctx.bv_udiv(a, b)) : UInt32), x / y)
       assert_eq((value_of(ctx, ctx.bv_urem(a, b)) : UInt32), x % y)
+      assert_eq((value_of(ctx, ctx.bv_udiv(a, b)) : UInt32), @uint32.div(x, y))
+      assert_eq((value_of(ctx, ctx.bv_urem(a, b)) : UInt32), @uint32.rem(x, y))
       if !(sx == @int.MIN_VALUE && sy == -1) {
         assert_eq((value_of(ctx, ctx.bv_sdiv(a, b)) : Int32), sx / sy)
         assert_eq((value_of(ctx, ctx.bv_srem(a, b)) : Int32), sx % sy)
@@ -112,11 +115,14 @@ test "64-bit and narrow bitvector terms compute native results" {
     assert_eq((value_of(ctx, ctx.bv_add(a, b)) : UInt64), @uint64.add(x, y))
     assert_eq((value_of(ctx, ctx.bv_sub(a, b)) : UInt64), @uint64.sub(x, y))
     assert_eq((value_of(ctx, ctx.bv_ult(a, b)) : Bool), @uint64.less(x, y))
+    assert_eq((value_of(ctx, ctx.bv_mul(a, b)) : UInt64), @uint64.mul(x, y))
     assert_eq((value_of(ctx, ctx.bv_mul(a, b)) : UInt64), x * y)
     assert_eq((value_of(ctx, ctx.bv_slt(a, b)) : Bool), sx < sy)
     if y != 0UL {
       assert_eq((value_of(ctx, ctx.bv_udiv(a, b)) : UInt64), x / y)
       assert_eq((value_of(ctx, ctx.bv_urem(a, b)) : UInt64), x % y)
+      assert_eq((value_of(ctx, ctx.bv_udiv(a, b)) : UInt64), @uint64.div(x, y))
+      assert_eq((value_of(ctx, ctx.bv_urem(a, b)) : UInt64), @uint64.rem(x, y))
       if !(sx == @int64.MIN_VALUE && sy == -1L) {
         assert_eq((value_of(ctx, ctx.bv_sdiv(a, b)) : Int64), sx / sy)
         assert_eq((value_of(ctx, ctx.bv_srem(a, b)) : Int64), sx % sy)

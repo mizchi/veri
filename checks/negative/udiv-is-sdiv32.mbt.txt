@@ -1,0 +1,8 @@
+///|
+pub fn negative_control(x : UInt32, y : UInt32) -> UInt32 where {
+  proof_require: 0U <= x && x <= 0xffffffffU,
+  proof_require: 0U < y && y <= 0xffffffffU,
+  proof_ensure: result => Bv32::eq(model(result), Bv32::sdiv(model(x), model(y))),
+} {
+  div(x, y)
+}

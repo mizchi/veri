@@ -157,7 +157,7 @@ The proof bindings and `smtlib` are separate: a `Term` is not a proof-level
 - Unit tests on all four backends compare evaluation with native `UInt`, `Int`,
   `UInt64`, `Int64`, `Byte`, `Float` and `Double` operators on boundary-biased
   random inputs, and with the proved `runtime/uint32` and `runtime/uint64`
-  `add` / `sub` / `less` adapters.
+  `add` / `sub` / `mul` / `div` / `rem` / `less` adapters.
 - `just smtlib` runs `cmd/smtlib-check` against Z3. It generates random
   well-sorted terms over every sort and operator. For closed terms it proves
   `term = value` (the negation is `unsat`). For terms with constants it defines

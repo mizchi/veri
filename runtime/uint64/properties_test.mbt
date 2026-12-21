@@ -36,3 +36,35 @@ test "quickcheck: unsigned order agrees with sign-bit biased signed order" {
     seed=20260914,
   )
 }
+
+///|
+test "quickcheck: wrapping multiplication agrees with native UInt64" {
+  @quickcheck.check(
+    (input : (UInt64, UInt64)) => {
+      let (x, y) = input
+      @uint64.mul(x, y) == x * y
+    },
+    count=1000,
+    seed=20261221,
+  )
+}
+
+///|
+test "quickcheck: unsigned division and remainder reconstruct the dividend" {
+  @quickcheck.check(
+    (input : (UInt64, UInt64)) => {
+      let (x, y) = input
+      y == 0UL ||
+      ({
+        let quotient = @uint64.div(x, y)
+        let remainder = @uint64.rem(x, y)
+        quotient == x / y &&
+        remainder == x % y &&
+        remainder < y &&
+        @uint64.add(@uint64.mul(quotient, y), remainder) == x
+      })
+    },
+    count=1000,
+    seed=20261221,
+  )
+}

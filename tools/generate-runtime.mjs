@@ -15,7 +15,7 @@ for (const width of [32, 64]) {
   const signed = width === 32 ? "int" : "int64";
   const unsigned = width === 32 ? "uint" : "uint64";
   const cases = integerCases(width);
-  const operations = ["bvadd", "bvsub", "bvmul", "bvand", "bvor", "bvxor", "bvnot", "bvult", "bvslt", "bvshl", "bvlshr", "bvashr"];
+  const operations = ["bvadd", "bvsub", "bvmul", "bvudiv", "bvurem", "bvand", "bvor", "bvxor", "bvnot", "bvult", "bvslt", "bvshl", "bvlshr", "bvashr"];
   const expressions = cases.flatMap(({a, b, shift}) => {
     const x = "#x" + hex(a, width), y = "#x" + hex(b, width);
     return operations.map(op => "(" + op + " " + x +
@@ -36,7 +36,10 @@ for (const width of [32, 64]) {
     const checks = [
       ["@uint" + width + ".add(a, b)", "bvadd"], ["a + b", "bvadd"],
       ["@uint" + width + ".sub(a, b)", "bvsub"], ["a - b", "bvsub"],
-      ["a * b", "bvmul"], ["a & b", "bvand"], ["a | b", "bvor"],
+      ["@uint" + width + ".mul(a, b)", "bvmul"], ["a * b", "bvmul"],
+      ...(b === 0n ? [] : [["@uint" + width + ".div(a, b)", "bvudiv"], ["a / b", "bvudiv"],
+        ["@uint" + width + ".rem(a, b)", "bvurem"], ["a % b", "bvurem"]]),
+      ["a & b", "bvand"], ["a | b", "bvor"],
       ["a ^ b", "bvxor"], ["a.lnot()", "bvnot"], ["a < b", "bvult"],
       ["@uint" + width + ".less(a, b)", "bvult"],
       ["sa < sb", "bvslt"], ["a << " + shift, "bvshl"], ["a >> " + shift, "bvlshr"],
