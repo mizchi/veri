@@ -181,8 +181,9 @@ Induction on parent chains establishes attaining witnesses; induction on arbitra
 paths establishes lower bounds and closure. Both producers and checkers are also
 tested against an independent Floyd–Warshall oracle, including zero cycles,
 disconnected vertices, overflow and corrupted certificates. CSR row offsets
-(`csr_offsets`: each row starts where the previous one ends, with no overflow)
-are proved under both integer preludes. The BFS/Dijkstra producer bodies, counting
+are proved under both integer preludes: when `csr_offsets` succeeds, each row
+starts where the previous one ends. If the total would not fit in `Int` it
+returns -1 instead, and `Graph::from_array` aborts before placing any edge. The BFS/Dijkstra producer bodies, counting
 and placing the input edges (read from an `ArrayView`), and `path_to` conversion to
 a mutable array remain differential-tested, not formally proved. `examples/toolkit/checked_graph.mbt`
 consumes the public checker contracts to prove shortestness at any queried vertex. `examples/toolkit` shows the runtime APIs and

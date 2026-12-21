@@ -1,0 +1,6 @@
+// ArrayView[T] length cannot be read in a contracted body.
+pub fn probe(xs : ArrayView[Int]) -> Int where {
+  proof_ensure: _result => true,
+} {
+  xs.length()
+}

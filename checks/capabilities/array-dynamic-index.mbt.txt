@@ -1,10 +1,7 @@
 // Array[T] (growable) cells cannot be read in a contracted body; FixedArray can.
+// The body is the index alone, since length() is rejected too (array-dynamic-length).
 pub fn probe(xs : Array[Int]) -> Int where {
   proof_ensure: _result => true,
 } {
-  if xs.length() > 0 {
-    xs[0]
-  } else {
-    0
-  }
+  xs[0]
 }

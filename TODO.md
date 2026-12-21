@@ -109,18 +109,18 @@ CSR 構築と `path_to` の配列変換は差分テストで検査する。
   実装を両整数モデルで証明。`just graph-capabilities` に現行呼出し制約の再現例を追加。
 - [ ] core Map/Set と論理モデルを直接接続した実装証明。
 - [ ] Union-Find の親配列・経路圧縮、DFS・パーサ合成の実装本体の証明。
-  親配列は伸長する `Array[Int]` で、契約付き関数の本体では読めない（`just array-capabilities` の
-  `array-dynamic-index`・`array-dynamic-push`）。親をたどるループの停止性には構造全体の不変条件も要る。
+  親配列は伸長する `Array[Int]` で、契約付き関数の本体では長さも要素も読めない（`just array-capabilities` の
+  `array-dynamic-length`・`array-dynamic-index`・`array-dynamic-push`）。親をたどるループの停止性には構造全体の不変条件も要る。
 - [x] `check_bfs` / `check_dijkstra` が受理した結果の最短性・正確な到達性・親チェーンを、
   検査器本体から両整数モデルで証明。距離 getter と利用側の `shortest_at` 契約まで接続。
   任意の生配列に対して前提なしで検査し、実際の辺配列の全有限経路が対象となる。
 - [x] `runtime/graph/topology` に順序・閉路検査器全体の実装証明を分離。
   公開 Graph API と利用側の非循環/循環の契約まで接続し、O(V+E) を維持。
   任意の証明書とビューのオフセットを1,000件、2万頂点の鎖・閉路も検査。
-- [x] CSR の行の開始位置 `csr_offsets`（各行が前の行の終わりから始まり、桁あふれしない）を両整数モデルで証明。
+- [x] CSR の行の開始位置 `csr_offsets`（成功時は各行が前の行の終わりから始まる。合計が `Int` に収まらなければ -1 を返し、`Graph::from_array` はそこで中断する）を両整数モデルで証明。
   桁あふれの検査を外すと機械整数 prelude で拒否される負例つき。
 - [ ] CSR 構築の残り（入力の辺の数え上げと配置）、`path_to`・トポロジー返却配列・ArrayView 補助APIの変換の実装証明。
-  入力の辺は `ArrayView` で読めず（`array-view-index`）、`path_to` は途中の `return` と `Array` の push を使う
+  入力の辺は `ArrayView` で読めず（`array-view-length`・`array-view-index`）、`path_to` は途中の `return` と `Array` の push を使う
   （`array-early-return`・`array-dynamic-push`）。
 
 `just verify-extensions` で追加 API をまとめて検証する。
