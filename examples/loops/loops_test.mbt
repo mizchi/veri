@@ -8,7 +8,7 @@ test "the proved loops compute what their contracts say" {
   assert_eq(@loops.isqrt(0), 0)
   assert_eq(@loops.isqrt(15), 3)
   assert_eq(@loops.isqrt(16), 4)
-  assert_eq(@loops.total64(3, 5L), 15L)
+  assert_eq(@loops.count64(3), 3L)
   assert_eq(@loops.steps(3, 10), 7)
   assert_eq(@loops.half(0xffffffffffffffffUL), 0x7fffffffffffffffUL)
 }

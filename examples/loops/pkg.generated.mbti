@@ -2,6 +2,8 @@
 package "mizchi/veri-examples/loops"
 
 // Values
+pub fn count64(Int32) -> Int64
+
 pub fn count_inclusive(Int32) -> Int32
 
 pub fn half(UInt64) -> UInt64
@@ -11,8 +13,6 @@ pub fn index_of(FixedArray[Int32], Int32) -> Int32
 pub fn isqrt(Int32) -> Int32
 
 pub fn steps(Int32, Int32) -> Int32
-
-pub fn total64(Int32, Int64) -> Int64
 
 // Errors
 

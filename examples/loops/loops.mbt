@@ -3,7 +3,7 @@
 pub fn count_inclusive(
   n : Int32,
 ) -> Int32 where {
-  proof_require: 0 <= n,
+  proof_require: 0 <= n && n < 2147483647,
   proof_ensure: result => result == n + 1,
 } {
   for j = 0, count = 0; j < n + 1; {
@@ -47,7 +47,7 @@ pub fn index_of(
 pub fn isqrt(
   m : Int32,
 ) -> Int32 where {
-  proof_require: 0 <= m,
+  proof_require: 0 <= m && m < 2147395600,
   proof_ensure: result => 0 <= result && result * result <= m,
   proof_ensure: result => m < (result + 1) * (result + 1),
 } {
@@ -59,7 +59,7 @@ pub fn isqrt(
   } nobreak {
     r
   } where {
-    proof_invariant: 0 <= r && r * r <= m,
+    proof_invariant: 0 <= r && r < 46340 && r * r <= m,
     proof_invariant: 0 <= i && i <= m + 1,
     proof_invariant: i == m + 1 || r == i,
     proof_invariant: i < m + 1 || m < (r + 1) * (r + 1),
@@ -67,22 +67,25 @@ pub fn isqrt(
 }
 
 ///|
-/// An `Int64` total is fine; keep the counter itself an `Int`.
-pub fn total64(
+/// An `Int64` accumulator is fine; keep the counter itself an `Int`.
+pub fn count64(
   n : Int32,
-  step : Int64,
 ) -> Int64 where {
   proof_require: 0 <= n,
-  proof_require: 0L <= step,
-  proof_ensure: result => 0L <= result,
+  proof_ensure: result => {
+    @integer.eq(@integer.from_int64(result), @integer.from_int(n))
+  },
 } {
-  for i = 0, total = 0L; i < n; {
-    continue i + 1, total + step
+  for i = 0, count = 0L; i < n; {
+    continue i + 1, count + 1L
   } nobreak {
-    total
+    count
   } where {
     proof_invariant: 0 <= i && i <= n,
-    proof_invariant: 0L <= total,
+    proof_invariant: @integer.eq(
+      @integer.from_int64(count),
+      @integer.from_int(i),
+    ),
   }
 }
 
@@ -92,7 +95,7 @@ pub fn steps(
   lo : Int32,
   hi : Int32,
 ) -> Int32 where {
-  proof_require: lo <= hi,
+  proof_require: 0 <= lo && lo <= hi,
   proof_decrease: span(lo, hi),
   proof_ensure: result => result == hi - lo,
 } {

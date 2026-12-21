@@ -12,7 +12,8 @@ The rules below describe moonc v1.0.0-rc2 under the default prelude.
 `just loop-capabilities` checks each of them (see
 [Loop and integer-type probes](verification.md#loop-and-integer-type-probes)),
 so a compiler change that makes a rule unnecessary is noticed. The examples
-are in `examples/loops` and are proved by `just prove`.
+are in `examples/loops`. `just prove` proves them under the default prelude
+and `just prove-machine` under the checked machine-integer prelude.
 
 ## Rules
 
@@ -36,7 +37,7 @@ Count up to an inclusive bound:
 
 ```moonbit
 pub fn count_inclusive(n : Int) -> Int where {
-  proof_require: 0 <= n,
+  proof_require: 0 <= n && n < 2147483647,
   proof_ensure: result => result == n + 1,
 } {
   for j = 0, count = 0; j < n + 1; {
@@ -80,7 +81,7 @@ square is too large.
 
 ```moonbit
 pub fn isqrt(m : Int) -> Int where {
-  proof_require: 0 <= m,
+  proof_require: 0 <= m && m < 2147395600,
   proof_ensure: result => 0 <= result && result * result <= m,
   proof_ensure: result => m < (result + 1) * (result + 1),
 } {
@@ -92,7 +93,7 @@ pub fn isqrt(m : Int) -> Int where {
   } nobreak {
     r
   } where {
-    proof_invariant: 0 <= r && r * r <= m,
+    proof_invariant: 0 <= r && r < 46340 && r * r <= m,
     proof_invariant: 0 <= i && i <= m + 1,
     proof_invariant: i == m + 1 || r == i,
     proof_invariant: i < m + 1 || m < (r + 1) * (r + 1),
@@ -111,7 +112,7 @@ fn span(lo : Int, hi : Int) -> Int {
 
 ```moonbit
 pub fn steps(lo : Int, hi : Int) -> Int where {
-  proof_require: lo <= hi,
+  proof_require: 0 <= lo && lo <= hi,
   proof_decrease: span(lo, hi),
   proof_ensure: result => result == hi - lo,
 } {
@@ -123,8 +124,8 @@ pub fn steps(lo : Int, hi : Int) -> Int where {
 }
 ```
 
-`examples/loops` also contains `total64`, which keeps an `Int` counter next to
-an `Int64` total, and `half`, which states the `UInt64` range.
+`examples/loops` also contains `count64`, which keeps an `Int` counter next to
+an `Int64` accumulator, and `half`, which states the `UInt64` range.
 
 ## When a loop VC fails
 
@@ -133,7 +134,11 @@ an `Int64` total, and `half`, which states the `UInt64` range.
 - To tell termination from a wrong invariant, prove a copy of the loop with
   no invariants and a trivial postcondition such as
   `result => result == result`. The probes use this form. If the copy still
-  fails, the guard gets no measure.
-- These examples use the default prelude. Under the checked machine prelude
-  (`MOON_PROVE_PRELUDE_OVERRIDE`), `n + 1` and `count + 1` also need bounds that
-  rule out overflow.
+  fails, first check that every `continue` moves the counter toward its bound:
+  `continue i`, for example, never ends the loop. If it does, the guard gets
+  no measure.
+- The default prelude treats machine integers as unbounded, so it does not
+  catch overflow. The bounds in the examples' preconditions, and the
+  `r < 46340` invariant in `isqrt`, keep `n + 1`, `m + 1` and `(r + 1) * (r + 1)`
+  in range. The checked machine prelude (`MOON_PROVE_PRELUDE_OVERRIDE`) proves
+  that they do.

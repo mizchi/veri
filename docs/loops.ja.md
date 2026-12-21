@@ -10,7 +10,7 @@
 以下は moonc v1.0.0-rc2 の既定の prelude での振る舞いである。各規則は
 `just loop-capabilities` で検査している（[ループと整数の型の probe](verification.ja.md#ループと整数の型の-probe)）。
 そのため、コンパイラの変更で規則が不要になれば気づける。例は `examples/loops` にあり、
-`just prove` で証明している。
+既定の prelude では `just prove`、検査つきの機械整数 prelude では `just prove-machine` で証明している。
 
 ## 規則
 
@@ -34,7 +34,7 @@
 
 ```moonbit
 pub fn count_inclusive(n : Int) -> Int where {
-  proof_require: 0 <= n,
+  proof_require: 0 <= n && n < 2147483647,
   proof_ensure: result => result == n + 1,
 } {
   for j = 0, count = 0; j < n + 1; {
@@ -77,7 +77,7 @@ pub fn index_of(xs : FixedArray[Int], key : Int) -> Int where {
 
 ```moonbit
 pub fn isqrt(m : Int) -> Int where {
-  proof_require: 0 <= m,
+  proof_require: 0 <= m && m < 2147395600,
   proof_ensure: result => 0 <= result && result * result <= m,
   proof_ensure: result => m < (result + 1) * (result + 1),
 } {
@@ -89,7 +89,7 @@ pub fn isqrt(m : Int) -> Int where {
   } nobreak {
     r
   } where {
-    proof_invariant: 0 <= r && r * r <= m,
+    proof_invariant: 0 <= r && r < 46340 && r * r <= m,
     proof_invariant: 0 <= i && i <= m + 1,
     proof_invariant: i == m + 1 || r == i,
     proof_invariant: i < m + 1 || m < (r + 1) * (r + 1),
@@ -108,7 +108,7 @@ fn span(lo : Int, hi : Int) -> Int {
 
 ```moonbit
 pub fn steps(lo : Int, hi : Int) -> Int where {
-  proof_require: lo <= hi,
+  proof_require: 0 <= lo && lo <= hi,
   proof_decrease: span(lo, hi),
   proof_ensure: result => result == hi - lo,
 } {
@@ -120,7 +120,7 @@ pub fn steps(lo : Int, hi : Int) -> Int where {
 }
 ```
 
-`examples/loops` には、`Int` で数えながら `Int64` で合計する `total64` と、
+`examples/loops` には、`Int` で数えながら `Int64` に数を貯める `count64` と、
 `UInt64` の範囲を書く `half` もある。
 
 ## ループの VC が落ちたとき
@@ -129,6 +129,8 @@ pub fn steps(lo : Int, hi : Int) -> Int where {
   まず条件を上の表と照らし合わせる。
 - 停止性と不変条件の誤りを見分けるには、不変条件を外し、事後条件を `result => result == result`
   のような自明なものにしたループの複製を証明する。probe もこの形を使っている。
-  複製でも落ちるなら、条件に尺度が付いていない。
-- これらの例は既定の prelude を前提にしている。検査つきの機械整数 prelude
-  （`MOON_PROVE_PRELUDE_OVERRIDE`）では、`n + 1` や `count + 1` が桁あふれしないための範囲も要る。
+  複製でも落ちるなら、まずどの `continue` も数え上げる変数を上限に近づけているかを確かめる。
+  例えば `continue i` ではループは終わらない。近づけているなら、条件に尺度が付いていない。
+- 既定の prelude は機械整数を上下限のない整数として扱うので、桁あふれを見逃す。
+  例の事前条件の範囲と、`isqrt` の不変条件 `r < 46340` によって、`n + 1`・`m + 1`・`(r + 1) * (r + 1)`
+  は範囲に収まる。そのことは検査つきの機械整数 prelude（`MOON_PROVE_PRELUDE_OVERRIDE`）で証明している。
