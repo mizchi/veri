@@ -12,8 +12,12 @@
   演算本体と変換の `can_*` 判定は両整数モデルで証明。変換結果の仕様は
   `converted_*` で定義し、ネイティブキャスト本体との一致は BigInt で差分検査する。
 - [x] 境界値と独立した BigInt モデルによる QuickCheck・標準 tuple / integer shrinking。
+- [x] `UInt`・`UInt64` の循環する `add`・`sub`・`mul` と、符号なしの `div`・`rem`。
+  `Bv32` / `Bv64` の演算との一致と、数学的整数での剰余の式を両整数モデルで証明。
+  `mul` は半分の幅に分けて掛け、検査つきの機械整数 prelude でも途中で桁あふれしない。
+- [ ] 循環するシフト。証明の変換が `<<` / `>>` を受け付けない（エラー 4207）ため未実装。
 
-実装: `runtime/int32`、`runtime/int64`、`runtime/conversion`。
+実装: `runtime/int32`、`runtime/int64`、`runtime/conversion`、`runtime/uint32`、`runtime/uint64`。
 参照: [Why3 mach.int](https://why3.org/stdlib/mach.int.html)
 
 ## 3. バイト列・整数のエンコード

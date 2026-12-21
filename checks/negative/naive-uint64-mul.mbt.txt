@@ -1,0 +1,8 @@
+///|
+pub fn negative_control(x : UInt64, y : UInt64) -> UInt64 where {
+  proof_require: 0UL <= x && x <= 0xffffffffffffffffUL,
+  proof_require: 0UL <= y && y <= 0xffffffffffffffffUL,
+  proof_ensure: result => Bv64::eq(model(result), Bv64::mul(model(x), model(y))),
+} {
+  x * y
+}

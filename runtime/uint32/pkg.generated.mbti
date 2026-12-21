@@ -8,11 +8,17 @@ import {
 // Values
 pub fn add(UInt32, UInt32) -> UInt32
 
+pub fn div(UInt32, UInt32) -> UInt32
+
 pub fn less(UInt32, UInt32) -> Bool
 
 pub fn model(UInt32) -> @bitvector.Bv32
 
 pub fn model_preserves_value(UInt32) -> Unit
+
+pub fn mul(UInt32, UInt32) -> UInt32
+
+pub fn rem(UInt32, UInt32) -> UInt32
 
 pub fn sub(UInt32, UInt32) -> UInt32
 

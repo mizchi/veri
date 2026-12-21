@@ -9,3 +9,39 @@ pub lemma model_preserves_value(value : UInt) where {
   proof_require: Bv32::in_range(@integer.from_uint(value)),
   proof_ensure: @integer.eq(Bv32::to_integer(model(value)), @integer.from_uint(value)),
 } {}
+
+///|
+/// Schoolbook expansion of a product of two numbers written in base `base`.
+lemma product_of_digits(
+  x : @integer.Integer,
+  y : @integer.Integer,
+  high_x : @integer.Integer,
+  low_x : @integer.Integer,
+  high_y : @integer.Integer,
+  low_y : @integer.Integer,
+  base : @integer.Integer,
+) where {
+  proof_require: @integer.eq(x, @integer.add(@integer.mul(high_x, base), low_x)),
+  proof_require: @integer.eq(y, @integer.add(@integer.mul(high_y, base), low_y)),
+  proof_ensure: @integer.eq(
+    @integer.mul(x, y),
+    @integer.add(
+      @integer.add(
+        @integer.mul(
+          @integer.add(@integer.mul(high_x, low_y), @integer.mul(low_x, high_y)),
+          base,
+        ),
+        @integer.mul(low_x, low_y),
+      ),
+      @integer.mul(@integer.mul(high_x, high_y), @integer.mul(base, base)),
+    ),
+  ),
+} {
+  proof_assert @integer.eq(
+    @integer.mul(x, y),
+    @integer.mul(
+      @integer.add(@integer.mul(high_x, base), low_x),
+      @integer.add(@integer.mul(high_y, base), low_y),
+    ),
+  )
+}

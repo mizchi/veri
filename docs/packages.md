@@ -26,7 +26,7 @@ Proof bindings cover finite sets, sequences, lists, bags, finite maps, binary tr
 | `strings` | Logical SMT strings | Concatenation, length, substring, search, and replacement |
 | `examples/models` | Examples importing the libraries | Cross-module proofs, including arrays with bitvector keys and string values |
 | `integer` | Unbounded integers and runtime value projections | Shared contract vocabulary for Int / UInt / Int64 / UInt64 |
-| `runtime/uint32` / `runtime/uint64` | Wrapping add/sub implementations | Direct BV contracts for add/sub/less under both integer preludes; Z3 differential checks |
+| `runtime/uint32` / `runtime/uint64` | Wrapping add/sub/mul and unsigned div/rem | Direct BV contracts for add/sub/mul/div/rem/less under both integer preludes; Z3 differential checks |
 | `runtime/array` | FixedArray reads, writes, swaps, fills and range copies | Safe bounds and operation contracts; full before/after correspondence is checked by QuickCheck |
 | `arrays/range` | Mathematical range and before/after models | Frame preservation, swap, fill and copy lemmas |
 | `arrays/sequence` | The cells of a map or FixedArray as a `Seq` (`of_map`, `runtime/array.as_seq`) | Map exchange/swap ↔ `Seq` exchange/swap, permutation and segment permutation, chaining |

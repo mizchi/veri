@@ -70,6 +70,30 @@
     "claim": "UInt64 subtraction implements bitvector addition"
   },
   {
+    "package": "runtime/uint32",
+    "fixture": "naive-uint32-mul.mbt.txt",
+    "machine": true,
+    "claim": "checked UInt32 multiplication permits overflow"
+  },
+  {
+    "package": "runtime/uint32",
+    "fixture": "udiv-is-sdiv32.mbt.txt",
+    "machine": true,
+    "claim": "UInt32 unsigned division implements signed division"
+  },
+  {
+    "package": "runtime/uint64",
+    "fixture": "naive-uint64-mul.mbt.txt",
+    "machine": true,
+    "claim": "checked UInt64 multiplication permits overflow"
+  },
+  {
+    "package": "runtime/uint64",
+    "fixture": "udiv-is-sdiv64.mbt.txt",
+    "machine": true,
+    "claim": "UInt64 unsigned division implements signed division"
+  },
+  {
     "package": "ieee754/float32",
     "fixture": "nan-reflexive32.mbtp.txt",
     "claim": "binary32 NaN reflexivity"

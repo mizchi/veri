@@ -147,7 +147,7 @@ async fn find_inverse() -> UInt {
 
 - 4バックエンドの単体テストで、境界値に偏らせた乱数入力について、評価結果をネイティブの
   `UInt`・`Int`・`UInt64`・`Int64`・`Byte`・`Float`・`Double` の演算、および証明済みの
-  `runtime/uint32`・`runtime/uint64` の `add` / `sub` / `less` と比較する。
+  `runtime/uint32`・`runtime/uint64` の `add` / `sub` / `mul` / `div` / `rem` / `less` と比較する。
 - `just smtlib` は `cmd/smtlib-check` を Z3 に対して実行する。全ソート・全演算にわたる
   ソートの合った項を乱数で生成する。閉じた項は `項 = 値` を証明する（否定が `unsat`）。
   定数を含む項は、定数を乱数値として定義し、各項を `get-value` で読み戻して評価器と比較する。
