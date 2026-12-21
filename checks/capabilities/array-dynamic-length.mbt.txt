@@ -1,0 +1,6 @@
+// Array[T] (growable) length cannot be read in a contracted body; FixedArray's can.
+pub fn probe(xs : Array[Int]) -> Int where {
+  proof_ensure: _result => true,
+} {
+  xs.length()
+}

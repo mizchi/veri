@@ -29,7 +29,7 @@ artifacts for seven days.
 CI sets `VERI_PROVER_JOBS=2` and `VERI_PROVER_FINAL_TIMEOUT=6` to bound Why3's
 solver concurrency and increase the final-stage time budget in seconds. Local
 defaults remain 16 and 2. `VERI_NEGATIVE_SHARD=0` through `3` with
-`VERI_NEGATIVE_SHARDS=4` partition the 82 negative controls without duplication.
+`VERI_NEGATIVE_SHARDS=4` partition the 83 negative controls without duplication.
 `VERI_NEGATIVE_TIMEOUT_MS=600000` gives each negative-control process at least ten
 minutes to finish its package proofs and exhaust the solver strategy. A process
 timeout still fails the check; rejection requires a report for the false goal.
@@ -62,7 +62,7 @@ just prove-collections-machine # Prove collection implementations and clients wi
 just prove-foundations-machine # Prove order, arithmetic, real and IEEE error contracts with machine integers
 just core-capabilities # Probe direct calls to core from contracted functions
 just conversion-capabilities # Probe native numeric casts and UInt16 support
-just array-capabilities # Report old-state/snapshot support and mutable-alias rejection
+just array-capabilities # Report old-state/snapshot, Array/ArrayView and early-return support, and mutable-alias rejection
 just loop-capabilities # Record loop termination measures and integer-type gaps
 just smt           # UNSAT proofs and SAT witnesses for FP, bitvectors, arrays, and strings
 just smtlib        # Compare the smtlib interpreter, printer and decoder with Z3 on random terms

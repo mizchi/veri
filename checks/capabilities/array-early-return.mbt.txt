@@ -1,0 +1,14 @@
+// An early `return` is rejected in a contracted body, so a search that returns
+// from inside a loop must carry its answer to the end instead.
+pub fn probe(xs : FixedArray[Int]) -> Int where {
+  proof_ensure: result => -1 <= result,
+} {
+  for i = 0; i < xs.length(); {
+    if xs[i] == 0 {
+      return i
+    }
+    continue i + 1
+  } nobreak {
+    -1
+  }
+}

@@ -25,7 +25,7 @@ Dependabot で更新を提案する。ツールと依存のみをキャッシュ
 ログと生成した検証レポートは7日間の artifact として残す。
 CI では `VERI_PROVER_JOBS=2` と `VERI_PROVER_FINAL_TIMEOUT=6` により、
 Why3 の同時ソルバー数と最終段階の制限秒数を調整する。ローカルの既定値は16と2。
-負例は `VERI_NEGATIVE_SHARD=0`〜`3`、`VERI_NEGATIVE_SHARDS=4` で82件を重複なく分配する。
+負例は `VERI_NEGATIVE_SHARD=0`〜`3`、`VERI_NEGATIVE_SHARDS=4` で83件を重複なく分配する。
 `VERI_NEGATIVE_TIMEOUT_MS=600000` で各負例のプロセスに最低10分を確保し、
 パッケージの証明とソルバーの全戦略が完了するのを待つ。プロセスの時間切れは失敗とし、
 偽の命題に対する検証レポートがある場合だけ負例の拒否として扱う。
@@ -57,7 +57,7 @@ just prove-collections-machine # コレクションの実装・利用例を機�
 just prove-foundations-machine # 順序・算術・実数・IEEE 誤差の契約を機械整数で証明
 just core-capabilities # core の関数を契約内から直接呼べるかを調査
 just conversion-capabilities # ネイティブ変換と UInt16 の証明変換対応を検査
-just array-capabilities # 更新前の状態・snapshot の対応状況と共有参照の拒否を確認
+just array-capabilities # 更新前の状態・snapshot・Array/ArrayView・途中の return の対応状況と共有参照の拒否を確認
 just loop-capabilities # ループの停止性の尺度と、整数の型ごとの穴を記録
 just smt          # FP・bitvector・array・string の UNSAT 証明と SAT の反例
 just smtlib       # smtlib の評価器・出力・復号を乱数生成した項で Z3 と比較

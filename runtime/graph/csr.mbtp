@@ -1,0 +1,19 @@
+///|
+predicate nonnegative_counts(counts : FixedArray[Int]) {
+  ∀ j : Int, (0 <= j && j < counts.length()) → 0 <= counts[j]
+}
+
+///|
+/// CSR row offsets for the first `count` vertices: the first row starts at 0
+/// and each row starts where the previous one ends.
+predicate prefix_offsets(counts : FixedArray[Int], starts : FixedArray[Int], count : Int) {
+  (0 < count → starts[0] == 0) &&
+  ∀ j : Int, (0 < j && j < count) → starts[j] == starts[j - 1] + counts[j - 1]
+}
+
+///|
+/// Where the row after the first `count` rows starts.
+predicate offset_after(counts : FixedArray[Int], starts : FixedArray[Int], count : Int, offset : Int) {
+  (count == 0 → offset == 0) &&
+  (0 < count → offset == starts[count - 1] + counts[count - 1])
+}

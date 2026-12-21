@@ -1,0 +1,6 @@
+// Array[T]::push is not proof-callable from a contracted body.
+pub fn probe(xs : Array[Int]) -> Unit where {
+  proof_ensure: true,
+} {
+  xs.push(1)
+}

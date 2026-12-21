@@ -1,0 +1,20 @@
+///|
+pub fn negative_control(
+  counts : FixedArray[Int],
+  starts : FixedArray[Int],
+) -> Int where {
+  proof_require: counts.length() == starts.length(),
+  proof_require: nonnegative_counts(counts),
+  proof_ensure: result => prefix_offsets(counts, starts, counts.length()),
+} {
+  let n = counts.length()
+  for v = 0, offset = 0; v < n; {
+    starts[v] = offset
+    continue v + 1, offset + counts[v]
+  } nobreak {
+    offset
+  } where {
+    proof_invariant: 0 <= v && v <= n,
+    proof_invariant: prefix_offsets(counts, starts, v) && offset_after(counts, starts, v, offset),
+  }
+}

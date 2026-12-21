@@ -101,6 +101,9 @@ core のタプル・配列 shrinker を使う。誤った前向きコピーが3�
 
 `just array-capabilities` はコンパイラの制約と共有参照の拒否を検査し、
 `_build/array-capabilities.json` に記録する。`just verify` にも含む。
+実装の証明を阻んでいるものも記録する。契約付き関数の本体では、伸長する `Array[T]` は
+長さも要素も読めず push もできず（Union-Find の親配列）、`ArrayView[T]` も長さと要素を読めず
+（入力の辺からの CSR 構築）、途中で `return` できない（`path_to`）。
 ローカルの証明注釈では配列参照を predicate にまとめ、コンパイラが更新関数を
 Why3 の ghost コードとして扱う問題も回避している。新たな仮定付き契約や独自公理は
 追加していない。実装状況と証明範囲はリポジトリの [TODO.md](../TODO.md) を参照。

@@ -107,6 +107,11 @@ out-of-range writes in the model, and copying from an already modified source.
 
 `just array-capabilities` records the compiler limitations and checks alias
 rejection in `_build/array-capabilities.json`; it is included in `just verify`.
+It also records what blocks further implementation proofs. A contracted body
+cannot read a growable `Array[T]`, not even its length, or push to it (Union-Find's
+parent array), cannot read an `ArrayView[T]` or its length (CSR construction over
+the input edges), and cannot
+`return` early (`path_to`).
 Predicates wrapping array reads in local proof annotations also avoid the
 compiler treating mutating functions as Why3 ghost code. No new assumed
 contracts or custom axioms are introduced. Implementation status and proof boundaries are recorded in [TODO.md](../TODO.md) in the repository.
