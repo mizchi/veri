@@ -1,0 +1,10 @@
+// Array[T] (growable) cells cannot be read in a contracted body; FixedArray can.
+pub fn probe(xs : Array[Int]) -> Int where {
+  proof_ensure: _result => true,
+} {
+  if xs.length() > 0 {
+    xs[0]
+  } else {
+    0
+  }
+}

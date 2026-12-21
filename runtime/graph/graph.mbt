@@ -56,10 +56,9 @@ pub fn Graph::from_array(
     counts[edge.from] += 1
   }
   let starts = FixedArray::make(vertex_count, 0)
-  let mut offset = 0
-  for vertex = 0; vertex < vertex_count; vertex = vertex + 1 {
-    starts[vertex] = offset
-    offset += counts[vertex]
+  // Proved in csr.mbt; the counts of a real edge array sum to its length.
+  guard csr_offsets(counts, starts) == edges.length() else {
+    abort("CSR offsets disagree with the edge count")
   }
   let next = starts.copy()
   let edge_data = FixedArray::make(edges.length(), Edge::{

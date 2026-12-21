@@ -12,6 +12,11 @@ const probes = [
   {name: "array-old", imports: [], status: "unsupported", diagnostic: "The value identifier old is unbound."},
   {name: "array-snapshot", imports: ['"mizchi/veri/arrays"', '"mizchi/veri/integer"', '"mizchi/veri/runtime/array" @runtime_array'], status: "compiler-error", diagnostic: "Assertion failed"},
   {name: "array-alias", imports: ['"mizchi/veri/runtime/array" @runtime_array'], status: "rejected-alias", diagnostic: "This application creates an illegal alias"},
+  // These block proofs of Union-Find's parent Array, CSR construction over ArrayView, and path_to.
+  {name: "array-dynamic-index", imports: [], status: "unsupported", diagnostic: "unsupported primitive operator in contracted function body"},
+  {name: "array-dynamic-push", imports: [], status: "unsupported", diagnostic: "only contracted functions, imported proof-callable functions, pure functions, and primitive operators can be called in contracted function bodies"},
+  {name: "array-view-index", imports: [], status: "unsupported", diagnostic: "unsupported primitive operator in contracted function body"},
+  {name: "array-early-return", imports: [], status: "unsupported", diagnostic: "unsupported expression in contracted function body"},
 ];
 const report = [];
 for (const probe of probes) {

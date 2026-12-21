@@ -134,9 +134,11 @@ an `Int64` accumulator, and `half`, which states the `UInt64` range.
 - To tell termination from a wrong invariant, prove a copy of the loop with
   no invariants and a trivial postcondition such as
   `result => result == result`. The probes use this form. If the copy still
-  fails, first check that every `continue` moves the counter toward its bound:
-  `continue i`, for example, never ends the loop. If it does, the guard gets
-  no measure.
+  fails, check two things before blaming the guard. Every `continue` must move
+  the counter toward its bound (`continue i`, for example, never ends the loop),
+  and the body's own obligations, such as array-bounds checks, must hold
+  without the invariants you removed. If both hold, a missing measure is the
+  likely cause.
 - The default prelude treats machine integers as unbounded, so it does not
   catch overflow. The bounds in the examples' preconditions, and the
   `r < 46340` invariant in `isqrt`, keep `n + 1`, `m + 1` and `(r + 1) * (r + 1)`

@@ -1,0 +1,10 @@
+// ArrayView[T] cells cannot be read in a contracted body.
+pub fn probe(xs : ArrayView[Int]) -> Int where {
+  proof_ensure: _result => true,
+} {
+  if xs.length() > 0 {
+    xs[0]
+  } else {
+    0
+  }
+}

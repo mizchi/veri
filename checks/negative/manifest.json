@@ -482,5 +482,11 @@
     "claim": "a cancellation request permits returning before children terminate",
     "machine": true,
     "timeoutMs": 300000
+  },
+  {
+    "package": "runtime/graph",
+    "fixture": "csr-offsets-unchecked.mbt.txt",
+    "machine": true,
+    "claim": "CSR offsets summed without an overflow check stay in Int"
   }
 ]
