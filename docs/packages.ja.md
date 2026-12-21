@@ -46,6 +46,7 @@
 | `examples/toolkit` | 安全な確保サイズ、ヘッダ読取、集計、経路 | 別モジュールでの契約の合成と実行例 |
 | `smtlib` | SMT-LIB 2 の項・値・スクリプト・応答の解析・評価器 | 評価結果を4バックエンドでネイティブ演算と、乱数生成した項で Z3 と比較。[SMT-LIB ガイド](smtlib.ja.md)を参照 |
 | `smtlib/solver` / `cmd/smtlib-check` | ソルバーのセッション（native・wasm）と Z3 との差分検査 | 閉じた項が値と等しいことの証明、ソルバーのモデルの復号とネイティブ演算での確認 |
+| `examples/loops` | 停止性の尺度が推論されるように書いたループと再帰 | [ループの書き方](loops.ja.md)の書き方の契約を証明 |
 | `examples/midpoint` | 項を実行時の入力で評価し、出力・復号する例 | wrap する中点計算の反例を評価器で確認 |
 | `checks/` | FP・bitvector・array・string の SMT-LIB 2 検査 | 全入力に対する性質と、固定入力の反例 |
 | `checks/negative` | 意図的に誤った補題 | 誤った主張を検証経路が成功扱いしないこと |

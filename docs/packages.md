@@ -46,6 +46,7 @@ Proof bindings cover finite sets, sequences, lists, bags, finite maps, binary tr
 | `examples/toolkit` | Checked allocation, binary headers, aggregation and routes | Cross-module contracts and runtime clients |
 | `smtlib` | SMT-LIB 2 terms, values, scripts, answer parsing and an interpreter | Evaluation compared with native operators on four backends and with Z3 on random terms; see the [SMT-LIB guide](smtlib.md) |
 | `smtlib/solver` / `cmd/smtlib-check` | Solver sessions (native, wasm) and the Z3 differential check | Closed terms proved equal to their values, solver models decoded and confirmed natively |
+| `examples/loops` | Loops and recursion written so that a termination measure is inferred | Proved contracts for the patterns in [Writing loops](loops.md) |
 | `examples/midpoint` | A term evaluated on runtime inputs, printed and decoded | Wrapping midpoint counterexample confirmed by the interpreter |
 | `checks/` | SMT-LIB 2 checks for FP, bitvectors, arrays, and strings | Properties over all inputs and counterexamples with fixed inputs |
 | `checks/negative` | Deliberately false lemmas | False claims must not be reported as successfully proved |

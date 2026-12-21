@@ -54,6 +54,7 @@ moon prove
 | [コレクション・配列](docs/collections.ja.md) | List、Stack、Queue、優先キュー、木、FixedArray の更新と契約 |
 | [Bitvector・数値モデル](docs/numerics.ja.md) | 固定幅ビット列、順序、整数論、実数、丸め誤差 |
 | [検証手順](docs/verification.ja.md) | ソルバーの設定、moon prove、QuickCheck と shrinking |
+| [ループの書き方](docs/loops.ja.md) | 停止性の尺度が付くループと再帰の書き方、証明済みの例 |
 | [ベンチマーク](docs/benchmarks.ja.md) | core との比較方法、計測条件、チューニング結果 |
 | [証明の仕組み](docs/architecture.ja.md) | Why3 / SMT-LIB との接続、実行時型との対応、信頼する境界 |
 | [SMT-LIB の項と実行時の値](docs/smtlib.ja.md) | 項の構築、実行時型の符号化、評価器、ソルバーのセッション、Z3 との差分検査 |
